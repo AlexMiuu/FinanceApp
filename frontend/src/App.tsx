@@ -7,6 +7,8 @@ import { ROUTES, usePath } from "@/lib/route"
 const AuthPage = lazy(() => import("@/pages/AuthPage"))
 const HomePage = lazy(() => import("@/pages/HomePage"))
 const SalaryCalculatorPage = lazy(() => import("@/pages/SalaryCalculatorPage"))
+// Temporary, BUILD-PLAN step 1. Removed when step 2 adds the /kit route.
+const TokenCheckPage = lazy(() => import("@/pages/TokenCheckPage"))
 
 function Loading() {
   return (
@@ -27,6 +29,15 @@ function Shell() {
     return (
       <Suspense fallback={<Loading />}>
         <SalaryCalculatorPage />
+      </Suspense>
+    )
+  }
+
+  // Also answered before the session check: it renders design tokens, nothing user-specific.
+  if (path === ROUTES.tokenCheck) {
+    return (
+      <Suspense fallback={<Loading />}>
+        <TokenCheckPage />
       </Suspense>
     )
   }

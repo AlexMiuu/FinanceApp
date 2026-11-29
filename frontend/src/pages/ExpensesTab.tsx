@@ -341,7 +341,7 @@ export default function ExpensesTab({
       {/* Main column */}
       <div className="flex min-w-[min(100%,440px)] flex-1 basis-[62%] flex-col gap-4">
         {/* Search */}
-        <div className="bg-card border-border flex items-center gap-3 border px-4">
+        <div className="bg-ledger-card border-border flex items-center gap-3 border px-4">
           <SearchGlyph />
           <input
             value={query}
@@ -638,7 +638,7 @@ export default function ExpensesTab({
             <ChevronIcon size={13} className="transition-transform group-open:rotate-90" />
             Filter by date &amp; category
           </summary>
-          <div className="bg-card mt-2 grid gap-2 rounded-2xl border border-white/[0.07] p-4 sm:grid-cols-3">
+          <div className="bg-ledger-card mt-2 grid gap-2 rounded-2xl border border-white/[0.07] p-4 sm:grid-cols-3">
             <Input
               type="date"
               value={filterFrom}

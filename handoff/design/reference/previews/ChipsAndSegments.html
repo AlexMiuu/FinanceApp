@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<title>ChipsAndSegments</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Geist:wght@400..700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);font:400 16px/1.4 var(--font-sans)}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:12px}
+.lbl{font-size:14px;color:var(--ink-muted);margin:0 0 6px}
+
+</style>
+</head>
+<body>
+<div class="col" style="max-width:420px"><p class="lbl">Category (one picked, one suggested)</p><div class="ar-crow"><button type="button" class="ar-chip pick" aria-label="Category: Food. suggested">Food<i>suggested</i></button><button type="button" class="ar-chip" aria-pressed="false">Split with Mihai</button></div><p class="lbl">Again (soft chips)</p><div class="ar-crow"><button type="button" class="ar-chip soft">Lunch 38</button><button type="button" class="ar-chip soft">Coffee 14</button><button type="button" class="ar-chip soft">Bolt 18</button></div><p class="lbl">Segmented</p><div class="ar-seg" role="group" aria-label="What are you adding"><button type="button" aria-pressed="true">Went out</button><button type="button" aria-pressed="false">Came in</button></div></div>
+</body>
+</html>

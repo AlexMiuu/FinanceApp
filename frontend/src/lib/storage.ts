@@ -52,6 +52,24 @@ export const STORAGE_REGISTRY = {
     eviction: "scalar flag, overwritten in place; the browser drops it when the tab session ends",
     regenerableBecause: "only suppresses a repeat of the boot animation within one tab session",
   },
+  theme: {
+    name: "theme",
+    area: "local",
+    perUser: false,
+    cap: 1,
+    eviction: "scalar, overwritten in place",
+    regenerableBecause:
+      "a display preference with a sensible default (dark); it syncs to the profile once signed in, so the server copy is the durable one",
+  },
+  textSize: {
+    name: "text-size",
+    area: "local",
+    perUser: false,
+    cap: 1,
+    eviction: "scalar, overwritten in place",
+    regenerableBecause:
+      "a display preference with a sensible default (1); it syncs to the profile once signed in, so the server copy is the durable one",
+  },
 } as const satisfies Record<string, StorageEntry>
 
 type RegisteredEntry = (typeof STORAGE_REGISTRY)[keyof typeof STORAGE_REGISTRY]

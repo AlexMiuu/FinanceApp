@@ -194,7 +194,7 @@ export default function HomePage() {
               onClick={openMobileSearch}
               aria-label="Search transactions"
               aria-expanded={searchOpen}
-              className={`text-muted-foreground hover:text-foreground bg-card border-border grid size-11 flex-none cursor-pointer place-items-center border transition-colors hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9AD4E3] sm:hidden ${
+              className={`text-muted-foreground hover:text-foreground bg-ledger-card border-border grid size-11 flex-none cursor-pointer place-items-center border transition-colors hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9AD4E3] sm:hidden ${
                 searchOpen ? "hidden" : ""
               }`}
             >
@@ -202,7 +202,7 @@ export default function HomePage() {
             </button>
 
             <div
-              className={`bg-card border-border w-full min-w-0 items-center gap-2.5 border px-4 py-3 sm:flex sm:w-auto sm:min-w-[230px] ${
+              className={`bg-ledger-card border-border w-full min-w-0 items-center gap-2.5 border px-4 py-3 sm:flex sm:w-auto sm:min-w-[230px] ${
                 searchOpen ? "flex" : "hidden"
               }`}
             >

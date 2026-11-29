@@ -15,6 +15,12 @@ import { useEffect, useState } from "react"
 export const ROUTES = {
   /** Romanian, because the search terms that should find this page are Romanian. */
   salaryCalculator: "/calculator-salariu",
+  /**
+   * BUILD-PLAN step 1's own check: proves the design tokens generate working
+   * utilities in both themes. Temporary — step 2 replaces it with the /kit route
+   * that renders the whole UI kit.
+   */
+  tokenCheck: "/_tokens",
 } as const
 
 /** Normalised current path — no trailing slash, so `/x` and `/x/` are one route. */

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<title>Fields</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Geist:wght@400..700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);font:400 16px/1.4 var(--font-sans)}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:12px}
+.lbl{font-size:14px;color:var(--ink-muted);margin:0 0 6px}
+
+</style>
+</head>
+<body>
+<div class="col" style="width:420px;max-width:100%;gap:16px"><label class="ar-fg"><span class="ar-fl ar-sr">Amount in lei</span><span class="ar-amtline"><input class="ar-amtin" inputmode="decimal" placeholder="0" value="45" aria-label="Amount in lei"><span class="ar-amtu">lei</span></span></label><label class="ar-fg"><span class="ar-fl">What was it <i>· optional</i></span><input class="ar-fld" placeholder="Mega Image, coffee, Bolt..." value="Mega Image"></label><button type="button" class="ar-more" aria-expanded="true"><span>Day and repeat</span><span class="v">Today</span></button><div class="ar-fg"><span class="ar-fl">Day</span><div class="ar-dgrid"><button class="ar-dy" type="button" aria-pressed="false"><span class="ar-dw">Mon</span><span class="ar-dn">9</span></button><button class="ar-dy" type="button" aria-pressed="false"><span class="ar-dw">Tue</span><span class="ar-dn">10</span></button><button class="ar-dy" type="button" aria-pressed="false"><span class="ar-dw">Wed</span><span class="ar-dn">11</span></button><button class="ar-dy" type="button" aria-pressed="false"><span class="ar-dw">Thu</span><span class="ar-dn">12</span></button><button class="ar-dy" type="button" aria-pressed="false"><span class="ar-dw">Fri</span><span class="ar-dn">13</span></button><button class="ar-dy" type="button" aria-pressed="true"><span class="ar-dw">Sat</span><span class="ar-dn">14</span></button><button class="ar-dy" type="button" aria-disabled="true"><span class="ar-dw">Sun</span><span class="ar-dn">15</span></button></div></div><label class="ar-chk"><input type="checkbox">Repeats every month</label><button type="button" class="ar-imp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v4h14v-4"/></svg> Import expenses<span>CSV or PDF statement</span></button></div>
+</body>
+</html>

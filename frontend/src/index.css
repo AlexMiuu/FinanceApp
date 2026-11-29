@@ -2,9 +2,22 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* The incoming design system (handoff/). Its raw tokens are prefixed `--ar-*` so they
+   sit alongside the ledger tokens below without colliding; argali-theme.css turns them
+   into the utility names the handoff documents. Imported here rather than from main.tsx
+   because Tailwind v4 only picks up `@theme` from the CSS entry it processes.
+   The ledger theme below is on its way out — see CLAUDE.md. */
+@import "./styles/argali-tokens.css";
+@import "./styles/argali-theme.css";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+    /* Three keys here are named `ledger-*` rather than the obvious `card`/`accent`/
+       `brass`: those names belong to the incoming design system (argali-theme.css),
+       which defines them with different values. One utility name can only mean one
+       thing, so the outgoing theme yields them. `grep ledger-` finds what is still on
+       the old palette; when that reaches zero this whole block can go. */
     /* Inter carries the UI; Zilla Slab is reserved for page/section titles; Spline
        Sans Mono rules labels, nav, and every money figure. */
     --font-sans: 'Inter', system-ui, sans-serif;
@@ -12,7 +25,7 @@
     --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
     --color-good: var(--good);
     --color-good-foreground: var(--good-foreground);
-    --color-brass: var(--brass);
+    --color-ledger-brass: var(--brass);
     --color-paper: var(--paper);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
@@ -32,7 +45,7 @@
     --color-border: var(--border);
     --color-destructive: var(--destructive);
     --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
+    --color-ledger-accent: var(--accent);
     --color-muted-foreground: var(--muted-foreground);
     --color-muted: var(--muted);
     --color-secondary-foreground: var(--secondary-foreground);
@@ -42,7 +55,7 @@
     --color-popover-foreground: var(--popover-foreground);
     --color-popover: var(--popover);
     --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
+    --color-ledger-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
     --radius-sm: calc(var(--radius) * 0.55);
