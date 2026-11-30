@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<title>SharedExpenses</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Geist:wght@400..700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);font:400 16px/1.4 var(--font-sans)}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:12px}
+.lbl{font-size:14px;color:var(--ink-muted);margin:0 0 6px}
+
+</style>
+</head>
+<body>
+<div class="row"><div class="col" style="width:390px;max-width:100%"><div class="ar-mrow" style="align-items:flex-end"><div><div class="ar-note">Mihai owes you</div><span class="ar-n" style="font-size:96px">138</span> <span class="ar-note" style="font-size:28px">lei</span></div></div><section class="ar-card" aria-label="Who paid so far"><div class="ar-mrow"><b>Who paid so far</b><span class="ar-note">fair share 316 each</span></div><div class="ar-pbx" role="img" aria-label="You paid 454 lei and Mihai paid 178 lei. A fair share is 316 each."><span class="pa" style="width:71.8%"></span><span class="pm"></span><i class="pmid"></i></div><div class="ar-leg"><span><b>You paid</b>454</span><span class="r"><b>Mihai paid</b>178</span></div><p class="ar-note" style="margin:0">You paid 138 more than your half, so Mihai owes you 138.</p></section><button type="button" class="ar-cta">Add a shared expense</button><button type="button" class="ar-btn2">Mark as settled</button></div><div class="col" style="width:390px;max-width:100%"><section class="ar-card" aria-label="Shared this month"><div class="ar-mrow"><h2 class="ar-h">Shared this month</h2><span class="ar-note">split in half</span></div><ul class="ar-rows"><li class="ar-row"><span class="ar-rav" aria-hidden="true">A</span><span class="ar-rtx"><b>Electricity</b><span class="ar-note">You paid, 5 Nov</span></span><span class="ar-ramt">240</span></li><li class="ar-row"><span class="ar-rav m" aria-hidden="true">M</span><span class="ar-rtx"><b>Internet</b><span class="ar-note">Mihai paid, 6 Nov</span></span><span class="ar-ramt">60</span></li><li class="ar-row"><span class="ar-rav" aria-hidden="true">A</span><span class="ar-rtx"><b>Kaufland</b><span class="ar-note">You paid, 1 Nov</span></span><span class="ar-ramt">214</span></li><li class="ar-row"><span class="ar-rav m" aria-hidden="true">M</span><span class="ar-rtx"><b>Cleaning supplies</b><span class="ar-note">Mihai paid, 8 Nov</span></span><span class="ar-ramt">118</span></li></ul></section><p class="lbl">When nothing is owed</p><div class="ar-card"><div class="ar-mrow" style="align-items:center"><div><div class="ar-note">Nobody owes anything</div><span class="ar-n" style="font-size:64px">0</span> <span class="ar-note" style="font-size:24px">lei</span></div><span class="ar-stampc">All<br>even</span></div></div></div></div>
+</body>
+</html>

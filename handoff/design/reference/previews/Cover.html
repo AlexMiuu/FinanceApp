@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<title>Argali</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Geist:wght@400..700&display=swap">
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--page); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .slab { fill:var(--block-ok); rx:var(--radius-card); }
+  .over { fill:var(--block-over); rx:var(--radius-card); }
+  .tint { fill:var(--accent); rx:var(--radius-card); }
+  .bar { fill:var(--on-block); }
+  .lim { stroke:var(--on-block); stroke-width:2; stroke-dasharray:6 6; opacity:.7; }
+  .fut { stroke:var(--on-block); stroke-width:2; stroke-dasharray:2 4; }
+  .solid { fill:var(--ink); }
+  .ghost { fill:none; stroke:var(--ghost); stroke-width:2; stroke-dasharray:6 4; }
+  .stamp { fill:none; stroke:var(--brass); stroke-width:1.5; }
+  .words { position:absolute; left:var(--space-6); right:var(--space-6); bottom:var(--space-6); max-width:440px; }
+  .name { margin:0; font-family:var(--font-display); font-weight:800; font-size:112px; line-height:.92; letter-spacing:.02em; color:var(--ink); }
+  .tag { margin:var(--space-2) 0 0 4px; font-size:14px; line-height:20px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      block-ok slab 256x240 bled off the top (the colour block, largest) - accent tint 120x72 - block-over 120x96 - one ink bar and a ghost-coloured dashed bar at the foot - about 36% of the 480x288 box
+  arrangement one tall slab with satellites on its right, bottoms on one line, space-6 gutters, the ghost bar running under all of them
+  pattern     bars from the week chart: six on-block columns at a 32px pitch with a dashed limit line across and a dotted seventh for the day that has not happened, chosen because the product is a week of bars against one limit
+  scales      gutters space-6 (24), corners radius-card (24) and radius-bar (12), bar width 18, pitch 32, stroke 2
+-->
+<rect class="slab" x="24" y="-24" width="256" height="240" rx="24"/>
+<rect class="bar" x="46" y="156" width="18" height="36" rx="6"/>
+<rect class="bar" x="78" y="166" width="18" height="26" rx="6"/>
+<rect class="bar" x="110" y="108" width="18" height="84" rx="6"/>
+<rect class="bar" x="142" y="164" width="18" height="28" rx="6"/>
+<rect class="bar" x="174" y="140" width="18" height="52" rx="6"/>
+<rect class="bar" x="206" y="128" width="18" height="64" rx="6"/>
+<line class="fut" x1="238" y1="190" x2="256" y2="190"/>
+<line class="lim" x1="36" y1="134" x2="268" y2="134"/>
+<rect class="tint" x="304" y="32" width="120" height="72" rx="24"/>
+<rect class="over" x="304" y="120" width="120" height="96" rx="24"/>
+<rect class="stamp" x="432" y="48" width="40" height="24" rx="12"/>
+<rect class="solid" x="24" y="240" width="280" height="24" rx="12"/>
+<rect class="ghost" x="304" y="241" width="152" height="22" rx="11"/>
+</svg>
+</div>
+<div class="words"><h1 class="name">ARGALI</h1><p class="tag">What is left to spend today, in plain lei.</p></div>
+</div>
+</body>
+</html>
