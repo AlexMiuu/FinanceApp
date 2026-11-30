@@ -18,13 +18,17 @@ export interface StatementRow {
   on: boolean;
 }
 
+/** The typed expense a statement row appears to repeat: same amount, within one day. */
+export function duplicateOf(row: StatementRow, typed: Expense[]): Expense | undefined {
+  return typed.find(e => e.source !== 'statement' && e.amount === row.amount && Math.abs(diffDays(e.date, row.date)) <= 1);
+}
+
 /** PROPOSED rule (the prototype hard-codes its sample): a debit with the same amount within one day of a typed
  *  expense is a likely duplicate. Credits are never expenses. Both start unticked. */
 export function flagRows(rows: StatementRow[], typed: Expense[]): StatementRow[] {
   return rows.map(r => {
     if (r.credit) return { ...r, flag: 'in' as const, on: false };
-    const dup = typed.some(e => e.source !== 'statement' && e.amount === r.amount && Math.abs(diffDays(e.date, r.date)) <= 1);
-    return dup ? { ...r, flag: 'dup' as const, on: false } : { ...r, category: r.category || suggestCategory(r.name) || 'other', on: true };
+    return duplicateOf(r, typed) ? { ...r, flag: 'dup' as const, on: false } : { ...r, category: r.category || suggestCategory(r.name) || 'other', on: true };
   });
 }
 

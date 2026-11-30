@@ -9,6 +9,7 @@
    The ledger theme below is on its way out — see CLAUDE.md. */
 @import "./styles/argali-tokens.css";
 @import "./styles/argali-theme.css";
+@import "./styles/argali-motion.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -18,9 +19,11 @@
        which defines them with different values. One utility name can only mean one
        thing, so the outgoing theme yields them. `grep ledger-` finds what is still on
        the old palette; when that reaches zero this whole block can go. */
-    /* Inter carries the UI; Zilla Slab is reserved for page/section titles; Spline
-       Sans Mono rules labels, nav, and every money figure. */
-    --font-sans: 'Inter', system-ui, sans-serif;
+    /* The handoff's body face. This key sits in both theme blocks and the later one
+       wins, so the swap has to happen here rather than in argali-theme.css: that is
+       the step-3 cutover, and it is deliberately app-wide. Zilla Slab is reserved for
+       the outgoing ledger pages' titles; Spline Sans Mono for their money figures. */
+    --font-sans: var(--ar-font-sans);
     --font-heading: 'Zilla Slab', 'Inter', serif;
     --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
     --color-good: var(--good);
@@ -329,4 +332,18 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* While the app is mounted the page behind it takes the new palette. The sign-in
+   screen and the public calculator are still on the ledger theme, which is dark
+   only, so they keep a dark colour-scheme whatever the theme setting says.
+   Unlayered on purpose: these must beat the @layer base rules above. */
+html[data-shell="argali"] body {
+    background-color: var(--ar-page);
+    color: var(--ar-ink);
+    transition: none;
+}
+
+html:not([data-shell="argali"])[data-theme] {
+    color-scheme: dark;
 }

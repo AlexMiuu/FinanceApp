@@ -32,6 +32,7 @@
   --color-block-over: var(--ar-block-over);
   --color-on-block: var(--ar-on-block);
   --color-block-scrim: var(--ar-block-scrim);
+  --color-scrim: var(--ar-scrim);
   --color-tint: var(--ar-tint);
   --color-nav-glass: var(--ar-nav-glass);
 
@@ -152,6 +153,44 @@
   --text-overline--line-height: 1.2;
   --text-overline--font-weight: 500;
   --text-overline--letter-spacing: 0.08em;
+
+  /* Sizes the screens need that tokens.json does not name. Read off the design
+     screenshots and SPEC section 3, which sizes the two big numbers by viewport height. */
+  --text-hero-fluid: calc(clamp(34px, 20dvh, 168px) * var(--ar-ts));
+  --text-hero-fluid--line-height: 0.82;
+  --text-hero-fluid--font-weight: 800;
+
+  --text-week-fluid: calc(clamp(34px, 6dvh, 52px) * var(--ar-ts));
+  --text-week-fluid--line-height: 1;
+  --text-week-fluid--font-weight: 800;
+
+  --text-amount-owes: calc(88px * var(--ar-ts));
+  --text-amount-owes--line-height: 1;
+  --text-amount-owes--font-weight: 800;
+
+  --text-amount-page: calc(60px * var(--ar-ts));
+  --text-amount-page--line-height: 1;
+  --text-amount-page--font-weight: 800;
+
+  --text-amount-step: calc(56px * var(--ar-ts));
+  --text-amount-step--line-height: 1.1;
+  --text-amount-step--font-weight: 800;
+
+  --text-unit-hero: calc(34px * var(--ar-ts));
+  --text-unit-hero--line-height: 1;
+  --text-unit-hero--font-weight: 800;
+
+  --text-amount-focus: calc(28px * var(--ar-ts));
+  --text-amount-focus--line-height: 1;
+  --text-amount-focus--font-weight: 800;
+
+  --text-unit: calc(22px * var(--ar-ts));
+  --text-unit--line-height: 1;
+  --text-unit--font-weight: 800;
+
+  --text-unit-input: calc(20px * var(--ar-ts));
+  --text-unit-input--line-height: 1.2;
+  --text-unit-input--font-weight: 400;
 
   /* ── Breakpoints ────────────────────────────────────────────────────── */
   /* Literal values, not var(--ar-bp-*): these compile into `@media (width >= …)`,

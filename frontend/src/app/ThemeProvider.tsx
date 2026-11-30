@@ -28,6 +28,11 @@ type ThemeState = {
   toggleTheme: () => void
   textSize: TextSize
   setTextSize: (size: TextSize) => void
+  /** Profile → Reduce motion. It only ever adds to the OS setting; it cannot switch it off. */
+  reduceMotion: boolean
+  setReduceMotion: (on: boolean) => void
+  /** What components should actually check: the Profile switch or the OS preference. */
+  motionOff: boolean
 }
 
 const ThemeContext = createContext<ThemeState | null>(null)
@@ -42,9 +47,37 @@ function readTextSize(): TextSize {
   return TEXT_SIZES.includes(stored) ? stored : DEFAULT_TEXT_SIZE
 }
 
+const MOTION_QUERY = "(prefers-reduced-motion: reduce)"
+
+function systemReducedMotion(): boolean {
+  try {
+    return window.matchMedia(MOTION_QUERY).matches
+  } catch {
+    return false
+  }
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(readTheme)
   const [textSize, setTextSizeState] = useState<TextSize>(readTextSize)
+  const [reduceMotion, setReduceMotionState] = useState<boolean>(() =>
+    readStored<boolean>(STORAGE_REGISTRY.reduceMotion, false) === true
+  )
+  const [systemMotionOff, setSystemMotionOff] = useState(systemReducedMotion)
+
+  // The OS setting can change while the app is open; a user who turns animation
+  // off mid-session should not have to reload to be taken seriously.
+  useEffect(() => {
+    let media: MediaQueryList
+    try {
+      media = window.matchMedia(MOTION_QUERY)
+    } catch {
+      return
+    }
+    const onChange = () => setSystemMotionOff(media.matches)
+    media.addEventListener("change", onChange)
+    return () => media.removeEventListener("change", onChange)
+  }, [])
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme)
@@ -64,12 +97,28 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     writeStored(STORAGE_REGISTRY.textSize, next)
   }, [])
 
+  const setReduceMotion = useCallback((next: boolean) => {
+    setReduceMotionState(next)
+    writeStored(STORAGE_REGISTRY.reduceMotion, next)
+  }, [])
+
   const toggleTheme = useCallback(() => {
     setTheme(theme === "dark" ? "light" : "dark")
   }, [theme, setTheme])
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme, textSize, setTextSize }}>
+    <ThemeContext.Provider
+      value={{
+        theme,
+        setTheme,
+        toggleTheme,
+        textSize,
+        setTextSize,
+        reduceMotion,
+        setReduceMotion,
+        motionOff: reduceMotion || systemMotionOff,
+      }}
+    >
       {children}
     </ThemeContext.Provider>
   )

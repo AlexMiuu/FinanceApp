@@ -28,15 +28,33 @@ repo wins — do not "fix" the code back towards the handoff text.
    is not strict yet. `frontend/tsconfig.app.json` also sets `verbatimModuleSyntax`, `noUnusedLocals`,
    `noUnusedParameters` and `erasableSyntaxOnly` — type-only imports must use `import type`.
 
+## Where the frontend stands
+
+All the screens in `handoff/docs/SCREENS.md` are built, on sample data. `frontend/src/app/store.tsx` is a
+mock: the November fixture in memory, with today fixed at Sat 14 Nov 2026. Only sign-in, sign-out, "Export
+my data" and "Delete my data" reach the backend. BUILD-PLAN step 9 replaces the store; the shape of
+`AppActions` is what the screens are written against.
+
+- `npm run dev`, then open `/?demo` to use the app with no backend and no session (development builds only).
+  `?demo&sharing=nobody|invited|joined|active|even` picks a sharing state; `/_kit` shows the UI kit.
+- Layout: `src/ui` (components), `src/features/<screen>`, `src/app` (shell, providers, store, selectors).
+- Screens read figures from `src/app/selectors.ts`, which gets them from `src/domain`.
+- **A new `--text-*` or `--spacing-*` key in `argali-theme.css` must also be listed in `src/lib/utils.ts`.**
+  Otherwise `cn()` reads a type style as a colour and silently drops it. A test checks the two match.
+- The sign-in screen and the public salary calculator are still on the old ledger theme (`index.css`,
+  `src/components`). They are all that keeps it, and the `--ar-*` prefix, alive.
+- `index.css` forces every button to 44px below 768px. Check target sizes above that width, or the rule
+  hides a component that is too small.
+
 ## Frontend conventions that predate the handoff and still apply
 
 - **Nothing touches `localStorage` directly.** Everything goes through `STORAGE_REGISTRY` in
   `frontend/src/lib/storage.ts`, and every entry declares a `cap`, an `eviction` policy and why it is safe to
   lose. `npm run logic-check` asserts this.
-- **Routing is hand-rolled** in `frontend/src/lib/route.ts` (`ROUTES`, `usePath`, `navigate`) and dispatched in
-  `src/App.tsx`. There is no router dependency; add routes there.
-- `npm test` runs the domain tests (Vitest). `npm run logic-check` is a separate pre-Vitest harness for the
-  DOM-free lib modules; fold it into Vitest when convenient.
+- **Routing is hand-rolled** in `frontend/src/lib/route.ts` (`ROUTES`, `usePath`, `navigate`, `goBack`) and
+  dispatched in `src/App.tsx` and `src/app/AppShell.tsx`. There is no router dependency; add routes there.
+- `npm test` runs the Vitest tests (domain, app logic, class merging). `npm run logic-check` is a separate
+  pre-Vitest harness for the DOM-free lib modules; fold it into Vitest when convenient.
 
 ## Git
 

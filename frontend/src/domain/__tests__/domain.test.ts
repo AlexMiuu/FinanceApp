@@ -4,9 +4,9 @@ import { describe, it, expect } from 'vitest';
 import {
   lei, formatLei, formatLeiWhole, formatSignedWhole, parseAmount, pressKey,
   nextMonday, weekStart, weekDates, suggestCategory, ownShare, daySpent, limitOn, leftToday, heroNumber, weekView, isGoodWeek,
-  ghost, ghostBalance, accountBalance, settlement, projectMonth, monthLimit, scheduleLimit, applyPending, availableToPutAside, flagRows, importEffect, type Expense,
+  ghost, ghostBalance, accountBalance, settlement, projectMonth, monthLimit, scheduleLimit, applyPending, availableToPutAside, flagRows, importEffect, type Expense, sharedWeekView, duplicateOf,
 } from '..';
-import { TODAY, HISTORY, PERSONAL, SHARED, ACCOUNT_ANCHOR, STATEMENT } from '../fixtures/november';
+import { TODAY, HISTORY, PERSONAL, SHARED, ACCOUNT_ANCHOR, STATEMENT, PARTNER_DAILY } from '../fixtures/november';
 
 const N = ' ';
 
@@ -138,5 +138,30 @@ describe('Import a statement', () => {
     expect(fx.total).toBe(47773);
     expect(Math.ceil(-fx.leftTodayAfter / 100)).toBe(87);
     expect(Math.round(fx.ghostDelta / 100)).toBe(164);
+  });
+});
+
+describe('the shared week', () => {
+  const w = sharedWeekView(PERSONAL, HISTORY, TODAY, PARTNER_DAILY);
+  it('matches the golden shared view: 372 of 620 today, 248 left, a 2 452 pot, 5 of 6 under', () => {
+    const today = w.days.find(d => d.state === 'today')!;
+    expect(today.spent).toBe(lei(372));
+    expect(today.limit).toBe(lei(620));
+    expect(today.left).toBe(lei(248));
+    expect(today.mine).toBe(lei(162));
+    expect(today.partner).toBe(lei(210));
+    expect(w.potLeft).toBe(lei(2452));
+    expect([w.daysUnder, w.daysElapsed]).toEqual([5, 6]);
+  });
+  it('gives no partner spend to a day that has not happened', () => {
+    const sunday = sharedWeekView(PERSONAL, HISTORY, TODAY, { ...PARTNER_DAILY, '2026-11-15': lei(999) }).days[6];
+    expect([sunday.partner, sunday.over]).toEqual([0, false]);
+  });
+});
+
+describe('which typed expense a statement row repeats', () => {
+  it('names the sample duplicate: Dentist, 280', () => {
+    const row = STATEMENT.find(r => r.id === 'r5')!;
+    expect(duplicateOf(row, PERSONAL)?.name).toBe('Dentist');
   });
 });

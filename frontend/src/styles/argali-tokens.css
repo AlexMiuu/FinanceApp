@@ -36,6 +36,8 @@
   --ar-block-over: #c2410c;
   --ar-on-block: #ffffff;
   --ar-block-scrim: rgba(0, 0, 0, 0.28);
+  /* Behind sheets and the desktop Add panel (design-system DesktopAdd). */
+  --ar-scrim: rgba(5, 6, 10, 0.66);
   --ar-tint: rgba(255, 255, 255, 0.12);
   --ar-nav-glass: rgba(30, 33, 42, 0.9);
   --ar-shadow-nav: 0 10px 30px rgba(0, 0, 0, 0.55);
@@ -59,6 +61,8 @@
   --ar-block-over: #c2410c;
   --ar-on-block: #ffffff;
   --ar-block-scrim: rgba(0, 0, 0, 0.28);
+  /* Behind sheets and the desktop Add panel (design-system DesktopAdd). */
+  --ar-scrim: rgba(5, 6, 10, 0.66);
   --ar-tint: rgba(14, 26, 36, 0.08);
   --ar-nav-glass: rgba(255, 255, 255, 0.92);
   --ar-shadow-nav: 0 10px 30px rgba(14, 26, 36, 0.22);

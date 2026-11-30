@@ -48,7 +48,7 @@ export function heroNumber(left: Bani): { whole: number; over: boolean } {
 
 /* ---------- the week ---------- */
 
-export interface DayCell { date: ISODate; spent: Bani; limit: Bani; state: 'past' | 'today' | 'future'; over: boolean }
+export interface DayCell { date: ISODate; spent: Bani; limit: Bani; /** limit minus spent; negative when over */ left: Bani; state: 'past' | 'today' | 'future'; over: boolean }
 export interface WeekView {
   days: DayCell[];
   /** "Left this week": the weekly pot = every day's limit this week minus what was spent so far. */
@@ -63,7 +63,7 @@ export function weekView(xs: Expense[], h: LimitStep[], today: ISODate): WeekVie
   const days: DayCell[] = weekDates(today).map(date => {
     const spent = date > today ? 0 : daySpent(xs, date);
     const limit = limitOn(h, date);
-    return { date, spent, limit, state: date < today ? 'past' : date === today ? 'today' : 'future', over: date <= today && spent > limit };
+    return { date, spent, limit, left: limit - spent, state: date < today ? 'past' : date === today ? 'today' : 'future', over: date <= today && spent > limit };
   });
   const sumOf = (f: (d: DayCell) => Bani, pick: (d: DayCell) => boolean) => days.filter(pick).reduce((t, d) => t + f(d), 0);
   const savedEarlier = sumOf(d => d.limit - d.spent, d => d.state === 'past');
@@ -80,6 +80,28 @@ export function weekView(xs: Expense[], h: LimitStep[], today: ISODate): WeekVie
     daysElapsed: elapsed.length,
   };
 }
+/* ---------- the shared week ---------- */
+
+export interface SharedDayCell extends DayCell { mine: Bani; partner: Bani }
+export interface SharedWeekView {
+  days: SharedDayCell[];
+  potLeft: Bani;
+  daysUnder: number;
+  daysElapsed: number;
+}
+/** The week as two people: both daily totals stacked against twice my limit. `partnerDaily` holds the
+ *  partner's own daily totals, never their entries (OPEN-QUESTIONS #1). */
+export function sharedWeekView(xs: Expense[], h: LimitStep[], today: ISODate, partnerDaily: Record<ISODate, Bani>): SharedWeekView {
+  const days: SharedDayCell[] = weekView(xs, h, today).days.map(d => {
+    const partner = d.state === 'future' ? 0 : partnerDaily[d.date] ?? 0;
+    const spent = d.spent + partner;
+    const limit = d.limit * 2;
+    return { ...d, mine: d.spent, partner, spent, limit, left: limit - spent, over: d.state !== 'future' && spent > limit };
+  });
+  const elapsed = days.filter(d => d.state !== 'future');
+  return { days, potLeft: days.reduce((t, d) => t + d.left, 0), daysUnder: elapsed.filter(d => !d.over).length, daysElapsed: elapsed.length };
+}
+
 /** A good week is five or more days under the limit out of seven. It is stamped on Sunday night. */
 export const GOOD_WEEK_DAYS = 5;
 export const isGoodWeek = (daysUnder: number): boolean => daysUnder >= GOOD_WEEK_DAYS;

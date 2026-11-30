@@ -36,6 +36,12 @@ export const SHARED: Expense[] = [
   { id: 's4', date: iso(8), name: 'Cleaning supplies', category: 'home', amount: lei(118), shared: true, paidBy: 'partner' },
 ];
 
+/** The partner's own daily totals for the week of 9 Nov, which only the shared week view uses.
+ *  Read off design screenshot 02: combined with mine they give 248 left today and a 2 452 pot. */
+export const PARTNER_DAILY: Record<string, number> = {
+  [iso(9)]: lei(140), [iso(10)]: lei(90), [iso(11)]: lei(260), [iso(12)]: lei(120), [iso(13)]: lei(180), [iso(14)]: lei(210),
+};
+
 /** The sample bank statement offered by "Try with a sample statement". */
 const r = (i: number, d: number, rawText: string, name: string, category: CategoryKey, v: number, extra: Partial<StatementRow> = {}): StatementRow =>
   ({ id: 'r' + i, date: iso(d), raw: rawText, name, category, amount: Math.round(v * 100), on: true, ...extra });

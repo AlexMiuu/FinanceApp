@@ -53,12 +53,7 @@ function report(label, roots) {
 }
 
 report('Signed-out (auth screen)', [find('index'), find('rolldown-runtime'), find('AuthPage')])
-report('Dashboard first paint', [
-  find('index'),
-  find('rolldown-runtime'),
-  find('HomePage'),
-  find('DashboardTab'),
-])
+report('Signed-in app first paint', [find('index'), find('rolldown-runtime'), find('SignedInApp')])
 
 const total = files.reduce((s, f) => s + statSync(`${dir}/${f}`).size, 0)
 console.log('All JS emitted:', (total / 1024).toFixed(2), 'kB raw')
