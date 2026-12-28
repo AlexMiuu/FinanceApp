@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<title>WeekChart</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Geist:wght@400..700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);font:400 16px/1.4 var(--font-sans)}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:12px}
+.lbl{font-size:14px;color:var(--ink-muted);margin:0 0 6px}
+body{padding:16px}
+</style>
+</head>
+<body>
+<div class="row"><div style="width:390px;max-width:100%"><section class="ar-card ar-week" aria-label="Left this week"><div class="ar-wtop"><h2 class="ar-h">Left this week</h2><span class="ar-stamp">5 of 6 days under</span><div class="ar-wkn">1 282<em>lei</em></div></div><p class="ar-weq">824 saved earlier + 148 today + 310 Sunday</p><div class="ar-wsel"><span><b>Sat 14 · today</b> 162 lei spent</span><b>148 left</b></div><div class="ar-wcols" role="group" aria-label="Spending by day against the 310 lei limit"><button type="button" class="ar-wcol " aria-pressed="false" aria-label="Monday 9, 92 lei spent"><span class="ar-wv ">92</span><span class="ar-wb" style="height:18px"></span><span class="ar-wl">M</span></button><button type="button" class="ar-wcol " aria-pressed="false" aria-label="Tuesday 10, 64 lei spent"><span class="ar-wv ">64</span><span class="ar-wb" style="height:13px"></span><span class="ar-wl">T</span></button><button type="button" class="ar-wcol is-over " aria-pressed="false" aria-label="Wednesday 11, 376 lei spent, over the limit"><span class="ar-wv is-ov">376</span><span class="ar-wb" style="height:75px"></span><span class="ar-wl">W</span></button><button type="button" class="ar-wcol " aria-pressed="false" aria-label="Thursday 12, 66 lei spent"><span class="ar-wv ">66</span><span class="ar-wb" style="height:13px"></span><span class="ar-wl">T</span></button><button type="button" class="ar-wcol " aria-pressed="false" aria-label="Friday 13, 128 lei spent"><span class="ar-wv ">128</span><span class="ar-wb" style="height:26px"></span><span class="ar-wl">F</span></button><button type="button" class="ar-wcol is-today " aria-pressed="true" aria-label="Saturday 14, 162 lei spent"><span class="ar-wv ">162</span><span class="ar-wb" style="height:32px"></span><span class="ar-wl">S</span></button><button type="button" class="ar-wcol is-fut" aria-label="Sunday 15, not yet"><span class="ar-wv"></span><span class="ar-wb"></span><span class="ar-wl">S</span></button><div class="ar-wlim" style="bottom:88px"></div><div class="ar-wlimt" style="bottom:91px">Limit 310</div></div></section></div></div>
+</body>
+</html>

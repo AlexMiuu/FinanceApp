@@ -5,13 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && npm run typecheck:domain && vite build",
+    "test": "vitest run",
+    "typecheck:domain": "tsc -p tsconfig.domain.json",
     "lint": "oxlint",
     "bundle-size": "node scripts/bundle-size.mjs",
     "logic-check": "vite build --config vite.logic-check.config.ts && node scripts/logic-check.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/big-shoulders-display": "^5.3.0",
     "@fontsource-variable/geist": "^5.2.9",
     "@fontsource-variable/geist-mono": "^5.3.0",
     "@stomp/stompjs": "^7.3.0",
@@ -35,6 +38,7 @@
     "@vitejs/plugin-react": "^6.0.3",
     "oxlint": "^1.71.0",
     "typescript": "~6.0.2",
-    "vite": "^8.1.1"
+    "vite": "^8.1.1",
+    "vitest": "^3.2.7"
   }
 }

@@ -1,0 +1,32 @@
+{
+  /* The domain module is the one part of the frontend held to `strict`.
+     The handoff ships it verified under strict and its numbers are the ones printed on
+     the design screenshots, so it is worth the stricter bar; the rest of src/ was not
+     written for strict and is excluded until it is migrated deliberately. */
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.domain.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023"],
+    "module": "esnext",
+    /* No ambient globals: the tests import from 'vitest' explicitly, and the module
+       itself is pure TypeScript with no DOM or Node dependency. */
+    "types": [],
+    "skipLibCheck": true,
+
+    /* Bundler mode — matches tsconfig.app.json so the module compiles identically
+       whether it is built here or pulled into the app build. */
+    "moduleResolution": "bundler",
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    "strict": true,
+
+    /* Linting — same set as the app */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src/domain"]
+}

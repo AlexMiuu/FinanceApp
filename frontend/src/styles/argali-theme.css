@@ -1,0 +1,205 @@
+/* Argali Tailwind theme — the v4 replacement for handoff/starter/src/styles/tailwind.preset.ts.
+ *
+ * That preset is Tailwind v3 (`presets: [require(...)]`). This repo is Tailwind v4.3.2
+ * configured CSS-first: there is no tailwind.config.js and no PostCSS config, so the
+ * preset is inert here and this block takes its place. The utility names it generates
+ * are identical to the ones the handoff documents.
+ *
+ * `inline` matters: it makes each utility emit `var(--ar-…)` rather than a baked value,
+ * which is what lets the dark/light switch work by flipping data-theme on <html> — and
+ * why the handoff says not to use Tailwind's own `dark:` variant.
+ *
+ * Covers: bg-page, text-ink, bg-card, text-ink-muted, border-edge, bg-block-ok,
+ *         text-on-block, rounded-card, rounded-pill, text-hero-number, font-display,
+ *         text-body, p-ar-4, gap-ar-3, min-h-target, max-w-content, shadow-nav,
+ *         tablet:, desktop:
+ */
+
+@theme inline {
+  /* ── Colour ─────────────────────────────────────────────────────────── */
+  --color-page: var(--ar-page);
+  --color-card: var(--ar-card);
+  --color-ink: var(--ar-ink);
+  --color-ink-muted: var(--ar-ink-muted);
+  --color-edge: var(--ar-edge);
+  --color-line: var(--ar-line);
+  --color-accent: var(--ar-accent);
+  --color-accent-over: var(--ar-accent-over);
+  --color-over-text: var(--ar-over-text);
+  --color-brass: var(--ar-brass);
+  --color-ghost: var(--ar-ghost);
+  --color-block-ok: var(--ar-block-ok);
+  --color-block-over: var(--ar-block-over);
+  --color-on-block: var(--ar-on-block);
+  --color-block-scrim: var(--ar-block-scrim);
+  --color-scrim: var(--ar-scrim);
+  --color-tint: var(--ar-tint);
+  --color-nav-glass: var(--ar-nav-glass);
+
+  /* ── Spacing ────────────────────────────────────────────────────────── */
+  /* v4 derives p-/m-/gap-/w-/h-/min-h-/min-w-/size- from this one namespace,
+     so the preset's separate spacing/minHeight/minWidth maps collapse into it. */
+  --spacing-ar-1: var(--ar-space-1);
+  --spacing-ar-2: var(--ar-space-2);
+  --spacing-ar-3: var(--ar-space-3);
+  --spacing-ar-4: var(--ar-space-4);
+  --spacing-ar-5: var(--ar-space-5);
+  --spacing-ar-6: var(--ar-space-6);
+  --spacing-ar-7: var(--ar-space-7);
+  --spacing-ar-8: var(--ar-space-8);
+  --spacing-ar-9: var(--ar-space-9);
+  --spacing-target: var(--ar-target-min);
+  --spacing-field: var(--ar-field-h);
+  --spacing-cta: var(--ar-cta-h);
+  --spacing-row: var(--ar-row-h);
+  --spacing-sidebar: var(--ar-sidebar-w);
+  --spacing-panel: var(--ar-panel-w);
+
+  /* ── Max widths (v4 reads max-w-* from the container namespace) ──────── */
+  --container-phone: var(--ar-col-phone);
+  --container-tablet: var(--ar-col-tablet);
+  --container-content: var(--ar-content-max);
+
+  /* ── Radius ─────────────────────────────────────────────────────────── */
+  --radius-card: var(--ar-radius-card);
+  --radius-sheet: var(--ar-radius-sheet);
+  --radius-toast: var(--ar-radius-toast);
+  --radius-control: var(--ar-radius-control);
+  --radius-bar: var(--ar-radius-bar);
+  --radius-pill: var(--ar-radius-pill);
+
+  /* ── Shadow (only the floating nav and the desktop Add panel) ────────── */
+  --shadow-nav: var(--ar-shadow-nav);
+  --shadow-panel: var(--ar-shadow-panel);
+
+  /* ── Type families ──────────────────────────────────────────────────── */
+  /* `font-sans` is deliberately NOT redefined here. It currently resolves to Inter
+     for the whole app via `html { @apply font-sans }` in index.css, and the handoff
+     wants Geist. That swap is a visible, app-wide cutover, so it belongs with the
+     app shell (BUILD-PLAN step 3) rather than in the foundations. --ar-font-sans is
+     already defined and ready for it. */
+  --font-display: var(--ar-font-display);
+
+  /* ── Type scale ─────────────────────────────────────────────────────── */
+  /* Sizes scale with the Profile text-size setting through --ar-ts. */
+  --text-hero-number: calc(168px * var(--ar-ts));
+  --text-hero-number--line-height: 0.82;
+  --text-hero-number--font-weight: 800;
+  --text-hero-number--letter-spacing: -0.02em;
+
+  --text-hero-number-desktop: calc(144px * var(--ar-ts));
+  --text-hero-number-desktop--line-height: 0.82;
+  --text-hero-number-desktop--font-weight: 800;
+  --text-hero-number-desktop--letter-spacing: -0.02em;
+
+  --text-week-number: calc(48px * var(--ar-ts));
+  --text-week-number--line-height: 1;
+  --text-week-number--font-weight: 800;
+
+  --text-amount-input: calc(72px * var(--ar-ts));
+  --text-amount-input--line-height: 1.05;
+  --text-amount-input--font-weight: 900;
+
+  --text-amount-row: calc(26px * var(--ar-ts));
+  --text-amount-row--line-height: 1;
+  --text-amount-row--font-weight: 800;
+
+  --text-day-number: calc(22px * var(--ar-ts));
+  --text-day-number--line-height: 1;
+  --text-day-number--font-weight: 800;
+
+  --text-wordmark: calc(26px * var(--ar-ts));
+  --text-wordmark--line-height: 1;
+  --text-wordmark--font-weight: 800;
+  --text-wordmark--letter-spacing: 0.07em;
+
+  --text-amount-card: calc(44px * var(--ar-ts));
+  --text-amount-card--line-height: 1;
+  --text-amount-card--font-weight: 800;
+
+  --text-heading: calc(19px * var(--ar-ts));
+  --text-heading--line-height: 1.3;
+  --text-heading--font-weight: 700;
+
+  --text-empty-heading: calc(28px * var(--ar-ts));
+  --text-empty-heading--line-height: 1.15;
+  --text-empty-heading--font-weight: 700;
+
+  --text-label: calc(17px * var(--ar-ts));
+  --text-label--line-height: 1.35;
+  --text-label--font-weight: 600;
+
+  --text-body: calc(16px * var(--ar-ts));
+  --text-body--line-height: 1.4;
+  --text-body--font-weight: 400;
+
+  --text-body-strong: calc(17px * var(--ar-ts));
+  --text-body-strong--line-height: 1.4;
+  --text-body-strong--font-weight: 600;
+
+  --text-button: calc(18px * var(--ar-ts));
+  --text-button--line-height: 1.2;
+  --text-button--font-weight: 700;
+
+  --text-note: calc(15px * var(--ar-ts));
+  --text-note--line-height: 1.4;
+  --text-note--font-weight: 400;
+
+  --text-caption: calc(14px * var(--ar-ts));
+  --text-caption--line-height: 1.3;
+  --text-caption--font-weight: 400;
+
+  --text-overline: calc(14px * var(--ar-ts));
+  --text-overline--line-height: 1.2;
+  --text-overline--font-weight: 500;
+  --text-overline--letter-spacing: 0.08em;
+
+  /* Sizes the screens need that tokens.json does not name. Read off the design
+     screenshots and SPEC section 3, which sizes the two big numbers by viewport height. */
+  --text-hero-fluid: calc(clamp(34px, 20dvh, 168px) * var(--ar-ts));
+  --text-hero-fluid--line-height: 0.82;
+  --text-hero-fluid--font-weight: 800;
+
+  --text-week-fluid: calc(clamp(34px, 6dvh, 52px) * var(--ar-ts));
+  --text-week-fluid--line-height: 1;
+  --text-week-fluid--font-weight: 800;
+
+  --text-amount-owes: calc(88px * var(--ar-ts));
+  --text-amount-owes--line-height: 1;
+  --text-amount-owes--font-weight: 800;
+
+  --text-amount-page: calc(60px * var(--ar-ts));
+  --text-amount-page--line-height: 1;
+  --text-amount-page--font-weight: 800;
+
+  --text-amount-step: calc(56px * var(--ar-ts));
+  --text-amount-step--line-height: 1.1;
+  --text-amount-step--font-weight: 800;
+
+  --text-unit-hero: calc(34px * var(--ar-ts));
+  --text-unit-hero--line-height: 1;
+  --text-unit-hero--font-weight: 800;
+
+  --text-amount-focus: calc(28px * var(--ar-ts));
+  --text-amount-focus--line-height: 1;
+  --text-amount-focus--font-weight: 800;
+
+  --text-unit: calc(22px * var(--ar-ts));
+  --text-unit--line-height: 1;
+  --text-unit--font-weight: 800;
+
+  --text-unit-input: calc(20px * var(--ar-ts));
+  --text-unit-input--line-height: 1.2;
+  --text-unit-input--font-weight: 400;
+
+  /* ── Breakpoints ────────────────────────────────────────────────────── */
+  /* Literal values, not var(--ar-bp-*): these compile into `@media (width >= …)`,
+     and a media query cannot read a custom property. The matching --ar-bp-* tokens
+     stay in argali-tokens.css for code that needs the number at runtime; keep the
+     two in step.
+     The v3 preset set `theme.screens`, which would have replaced Tailwind's
+     defaults. These are added alongside sm/md/lg instead, because the outgoing
+     ledger screens still use those and removing them would break them. */
+  --breakpoint-tablet: 640px;
+  --breakpoint-desktop: 1024px;
+}

@@ -44,6 +44,8 @@ export const STORAGE_REGISTRY = {
     regenerableBecause:
       "only ranks the category chips in the add-expense sheet; the categories themselves live in Expense Service",
   },
+  // The boot splash went with the old screens. The entry stays because logic-check
+  // exercises the session-storage area through it; nothing in the app writes it.
   splashSeen: {
     name: "splash-seen",
     area: "session",
@@ -51,6 +53,33 @@ export const STORAGE_REGISTRY = {
     cap: 1,
     eviction: "scalar flag, overwritten in place; the browser drops it when the tab session ends",
     regenerableBecause: "only suppresses a repeat of the boot animation within one tab session",
+  },
+  theme: {
+    name: "theme",
+    area: "local",
+    perUser: false,
+    cap: 1,
+    eviction: "scalar, overwritten in place",
+    regenerableBecause:
+      "a display preference with a sensible default (dark); it syncs to the profile once signed in, so the server copy is the durable one",
+  },
+  textSize: {
+    name: "text-size",
+    area: "local",
+    perUser: false,
+    cap: 1,
+    eviction: "scalar, overwritten in place",
+    regenerableBecause:
+      "a display preference with a sensible default (1); it syncs to the profile once signed in, so the server copy is the durable one",
+  },
+  reduceMotion: {
+    name: "reduce-motion",
+    area: "local",
+    perUser: false,
+    cap: 1,
+    eviction: "scalar, overwritten in place",
+    regenerableBecause:
+      "a display preference that only ever adds to the OS prefers-reduced-motion setting; losing it falls back to what the OS already says",
   },
 } as const satisfies Record<string, StorageEntry>
 

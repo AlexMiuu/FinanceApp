@@ -101,7 +101,7 @@ export default function AuthPage() {
           </h1>
         </div>
 
-        <div className="bg-card flex flex-col justify-center gap-4 p-8 sm:p-9">
+        <div className="bg-ledger-card flex flex-col justify-center gap-4 p-8 sm:p-9">
           <div className="mb-1 flex items-center gap-3 lg:hidden">
             <ArgaliMark className="text-primary size-7" strokeWidth={7} />
             <span className="font-heading text-[18px] font-semibold">Argali</span>

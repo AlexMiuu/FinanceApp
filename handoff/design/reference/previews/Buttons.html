@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<title>Buttons</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Geist:wght@400..700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--page);color:var(--ink);font:400 16px/1.4 var(--font-sans)}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:12px}
+.lbl{font-size:14px;color:var(--ink-muted);margin:0 0 6px}
+
+</style>
+</head>
+<body>
+<div class="row"><div class="col" style="width:340px;max-width:100%"><p class="lbl">Primary</p><button type="button" class="ar-cta">Add 45 lei</button><p class="lbl">Primary, nothing to submit</p><button type="button" class="ar-cta" aria-disabled="true">Enter an amount</button></div><div class="col" style="width:340px;max-width:100%"><p class="lbl">Secondary</p><button type="button" class="ar-btn2">Mark as settled</button><p class="lbl">Icon buttons</p><div class="row"><button type="button" class="ar-icon" aria-label="Import expenses from a statement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v4h14v-4"/></svg></button><button type="button" class="ar-icon" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div><div class="col"><p class="lbl">Undo (on a toast)</p><div class="ar-toast" style="width:340px;max-width:100%"><span>Marked as settled</span><button type="button" class="ar-undo">Undo</button></div></div></div>
+</body>
+</html>

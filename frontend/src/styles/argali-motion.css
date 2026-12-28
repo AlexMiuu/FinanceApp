@@ -1,0 +1,65 @@
+/* The two animations the design system specifies by name, as plain CSS.
+ *
+ * They are keyframes, so they cannot be expressed as Tailwind utilities. Only
+ * ColourBlock uses them: the status pill rotates on its horizontal axis over
+ * 500ms while the hero number flaps — out in 380ms, in over 480ms, with a 45ms
+ * stagger per digit (the stagger is set inline, per digit).
+ *
+ * Everything stops under prefers-reduced-motion. Profile → Reduce motion is
+ * handled in React instead (ThemeProvider.motionOff), because a user setting is
+ * not something a media query can see; components skip the classes entirely.
+ */
+
+@keyframes argali-flap-out {
+  from {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+}
+
+@keyframes argali-flap-in {
+  from {
+    transform: rotateX(-90deg);
+    opacity: 0;
+  }
+  to {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes argali-flip {
+  from {
+    transform: rotateX(0deg);
+  }
+  50% {
+    transform: rotateX(90deg);
+  }
+  to {
+    transform: rotateX(0deg);
+  }
+}
+
+.argali-flap-out {
+  animation: argali-flap-out 380ms ease-in forwards;
+}
+
+.argali-flap-in {
+  animation: argali-flap-in 480ms ease-out backwards;
+}
+
+.argali-flip {
+  animation: argali-flip 500ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .argali-flap-out,
+  .argali-flap-in,
+  .argali-flip {
+    animation: none;
+  }
+}

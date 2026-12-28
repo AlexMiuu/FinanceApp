@@ -25,5 +25,8 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  /* Test files are not part of the app bundle. They are typechecked under `strict`
+     by tsconfig.domain.json instead. */
+  "exclude": ["src/**/__tests__"]
 }

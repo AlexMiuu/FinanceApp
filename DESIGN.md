@@ -436,3 +436,8 @@ Each milestone is shippable; nothing depends on a later one.
 3. **Recurring expenses** (rent auto-entry monthly) — not in the original notes; cheap to add in M2 if wanted.
 4. **Hosting target for v1 prod** — single VPS with docker-compose is the assumption; revisit if availability targets demand more.
 5. **Widget arrangement persistence** — per-user layout JSON in User Service; confirm scope in M7.
+
+
+## 10
+
+Read handoff/START-HERE.md, then handoff/docs/SPEC.md and handoff/docs/BUILD-PLAN.md. Inspect this repo and tell me in a few lines how you will fit the handoff into it. Then do BUILD-PLAN step 1 (tokens, Tailwind preset, domain module and its tests) and stop for my review.
