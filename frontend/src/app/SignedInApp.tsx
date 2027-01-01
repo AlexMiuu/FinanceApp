@@ -2,10 +2,12 @@ import { useMemo } from "react"
 import { useAuth } from "@/auth/AuthContext"
 import { deleteAccount, exportMyData } from "@/lib/api"
 import { clearArgaliStorage } from "@/lib/storage"
+import { ROUTES, redirect } from "@/lib/route"
 import type { AccountActions } from "@/features/profile/ProfileScreen"
 import AppShell from "./AppShell"
 import type { Me } from "./me"
 import type { SharingVariant } from "./store"
+import type { FirstDay } from "./firstDay"
 
 /** The person's data from the server as a JSON download: account and expenses (GDPR). */
 async function downloadMyData() {
@@ -27,9 +29,12 @@ async function downloadMyData() {
  */
 export default function SignedInApp({
   demo,
+  firstDay,
 }: {
   /** Development only: run the app on the sample data with no session. */
   demo?: { me: Me; sharing?: SharingVariant }
+  /** What first-day setup chose, when the person has just finished it. */
+  firstDay?: FirstDay
 }) {
   const { user, logout } = useAuth()
 
@@ -42,6 +47,8 @@ export default function SignedInApp({
         // logout() clears Argali's browser storage too; this covers the window
         // between the account going away and the sign-out request coming back.
         clearArgaliStorage()
+        // Signed out onto sign-in, which says the data is gone (signin.deleted).
+        redirect(`${ROUTES.signin}?deleted=1`)
         await logout()
       },
     }),
@@ -50,5 +57,5 @@ export default function SignedInApp({
 
   const me = demo?.me ?? { name: user?.displayName ?? "", email: user?.email ?? "" }
 
-  return <AppShell me={me} account={account} sharing={demo?.sharing} />
+  return <AppShell me={me} account={account} sharing={demo?.sharing} demo={Boolean(demo)} firstDay={firstDay} />
 }

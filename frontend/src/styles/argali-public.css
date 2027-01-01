@@ -1,0 +1,193 @@
+/* Argali public pages: landing, sign up, sign in, code check and first day.
+ *
+ * The v4 counterpart of handoff-public/starter/src/styles/public-tokens.css and
+ * tailwind.public.ts (a v3 preset, inert here). Added beside the existing tokens,
+ * never replacing them, and `--ar-` prefixed for the same reason as
+ * argali-tokens.css. Utility names are the ones the handoff documents:
+ * bg-job-home, text-on-block-ink, font-slab, text-landing-title, text-lead…
+ *
+ * Any new --text-* key here must also be listed in src/lib/utils.ts (TYPE_STYLES).
+ */
+
+:root,
+:root[data-theme="dark"] {
+  --ar-job-home: #8fadff;
+  --ar-on-block-ink: #14206b;
+}
+
+:root[data-theme="light"] {
+  --ar-job-home: #6b8cf0;
+  --ar-on-block-ink: #14206b;
+}
+
+:root {
+  /* Self-hosted through @fontsource/zilla-slab (600 and 700, latin-ext), see main.tsx. */
+  --ar-font-slab: "Zilla Slab", "Rockwell", "Roboto Slab", Georgia, serif;
+}
+
+@theme inline {
+  --color-job-home: var(--ar-job-home);
+  --color-on-block-ink: var(--ar-on-block-ink);
+
+  --font-slab: var(--ar-font-slab);
+
+  /* Public headlines, Zilla Slab */
+  --text-landing-title: calc(46px * var(--ar-ts));
+  --text-landing-title--line-height: 1.04;
+  --text-landing-title--font-weight: 700;
+  --text-landing-title--letter-spacing: -0.01em;
+
+  --text-landing-title-wide: calc(68px * var(--ar-ts));
+  --text-landing-title-wide--line-height: 1.04;
+  --text-landing-title-wide--font-weight: 700;
+  --text-landing-title-wide--letter-spacing: -0.01em;
+
+  --text-auth-title: calc(40px * var(--ar-ts));
+  --text-auth-title--line-height: 1.08;
+  --text-auth-title--font-weight: 700;
+  --text-auth-title--letter-spacing: -0.01em;
+
+  --text-section-title: calc(30px * var(--ar-ts));
+  --text-section-title--line-height: 1.12;
+  --text-section-title--font-weight: 700;
+  --text-section-title--letter-spacing: -0.01em;
+
+  --text-section-title-wide: calc(40px * var(--ar-ts));
+  --text-section-title-wide--line-height: 1.12;
+  --text-section-title-wide--font-weight: 700;
+  --text-section-title-wide--letter-spacing: -0.01em;
+
+  --text-card-title: calc(21px * var(--ar-ts));
+  --text-card-title--line-height: 1.2;
+  --text-card-title--font-weight: 600;
+
+  --text-tile-title: calc(19px * var(--ar-ts));
+  --text-tile-title--line-height: 1.15;
+  --text-tile-title--font-weight: 700;
+
+  /* Public numbers, Big Shoulders Display */
+  --text-calc-input: calc(64px * var(--ar-ts));
+  --text-calc-input--line-height: 1;
+  --text-calc-input--font-weight: 800;
+
+  --text-calc-result: calc(56px * var(--ar-ts));
+  --text-calc-result--line-height: 1;
+  --text-calc-result--font-weight: 800;
+
+  --text-split-status: calc(72px * var(--ar-ts));
+  --text-split-status--line-height: 0.95;
+  --text-split-status--font-weight: 800;
+
+  --text-code-input: calc(40px * var(--ar-ts));
+  --text-code-input--line-height: 1;
+  --text-code-input--font-weight: 800;
+  --text-code-input--letter-spacing: 0.35em;
+
+  /* Public text, Geist */
+  --text-lead: calc(17px * var(--ar-ts));
+  --text-lead--line-height: 1.4;
+  --text-lead--font-weight: 400;
+
+  --text-lead-wide: calc(19px * var(--ar-ts));
+  --text-lead-wide--line-height: 1.4;
+  --text-lead-wide--font-weight: 400;
+
+  /* The take-home figure on the sign-up plan card (34px in the prototype). */
+  --text-plan-figure: calc(34px * var(--ar-ts));
+  --text-plan-figure--line-height: 1;
+  --text-plan-figure--font-weight: 800;
+
+  /* The landing layout changes at 760px, not at tablet/desktop. Components write it
+     as `min-[760px]:`, the way PUBLIC-PAGES.md does, so it is not a named breakpoint. */
+}
+
+/* ── Patterns the utilities cannot express ─────────────────────────────── */
+
+/* Tax, what is left unassigned, and the rest of a goal: edge-coloured hatching. */
+.ar-stripes {
+  background: repeating-linear-gradient(135deg, var(--ar-edge) 0 2px, transparent 2px 7px);
+}
+
+/* Fun: accent hatching with an accent outline, so it reads without colour too. */
+.ar-hatch-fun {
+  background: repeating-linear-gradient(135deg, var(--ar-accent) 0 3px, transparent 3px 7px);
+  box-shadow: inset 0 0 0 1.5px var(--ar-accent);
+}
+
+/* The landing bar is sticky; keep the focused control clear of it. */
+html:has([data-public-landing]) {
+  scroll-padding-top: 72px;
+}
+@media (min-width: 760px) {
+  html:has([data-public-landing]) {
+    scroll-padding-top: 88px;
+  }
+}
+
+/* ── Motion (PUBLIC-PAGES §9). Nothing here runs under reduced motion, and
+      nothing is hidden waiting to appear. `[data-motion="off"]` is the Profile
+      switch, which a returning visitor may have set on this browser. ── */
+
+@keyframes ar-pub-enter {
+  from { transform: translateY(12px); }
+  to { transform: none; }
+}
+@keyframes ar-pub-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ar-pub-pop {
+  0% { transform: scale(0.5); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+@keyframes ar-pub-shake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-9px); }
+  36% { transform: translateX(8px); }
+  54% { transform: translateX(-6px); }
+  72% { transform: translateX(4px); }
+}
+@keyframes ar-pub-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(html:not([data-motion="off"])) .pub-enter {
+    animation: ar-pub-enter 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  :where(html:not([data-motion="off"])) .pub-rise {
+    animation: ar-pub-in 550ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  :where(html:not([data-motion="off"])) .pub-rise-late {
+    animation: ar-pub-in 550ms 80ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  :where(html:not([data-motion="off"])) .pub-reveal:not(.is-in) {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  :where(html:not([data-motion="off"])) .pub-reveal.is-in {
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 1.3, 0.4, 1);
+  }
+  :where(html:not([data-motion="off"])) .pub-pop {
+    animation: ar-pub-pop 340ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  }
+  :where(html:not([data-motion="off"])) .pub-shake {
+    animation: ar-pub-shake 550ms;
+  }
+  :where(html:not([data-motion="off"])) .pub-grow {
+    transform-origin: bottom;
+    animation: ar-pub-grow 500ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+    transition: height 450ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  :where(html:not([data-motion="off"])) .pub-width {
+    transition: width 600ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  :where(html:not([data-motion="off"])) .pub-press {
+    transition: transform 140ms cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.2s;
+  }
+  :where(html:not([data-motion="off"])) .pub-press:active {
+    transform: scale(0.93);
+  }
+}

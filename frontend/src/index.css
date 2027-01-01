@@ -10,6 +10,7 @@
 @import "./styles/argali-tokens.css";
 @import "./styles/argali-theme.css";
 @import "./styles/argali-motion.css";
+@import "./styles/argali-public.css";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -1,0 +1,200 @@
+<main class="{{ rootCls }}">
+
+<sc-if value="{{ isLanding }}" hint-placeholder-val="{{ true }}"><header class="lp-bar">
+<div class="lp-brand"><div class="ar-brand"><svg viewBox="-8 -13 116 116" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="square" aria-hidden="true"><path d="M86 78H38L10 60V50L48 12A24 24 0 1 1 65 53A14 14 0 0 1 65 25A7 7 0 0 1 65 39"/><circle cx="32" cy="52" r="4.5" fill="currentColor" stroke="none"/></svg><span class="ar-wm">ARGALI</span></div></div>
+<div class="r3-lang" role="group" aria-label="Language"><button type="button" lang="ro" aria-label="Română" aria-pressed="{{ isRo }}" onClick="{{ useRo }}">RO</button><button type="button" lang="en" aria-label="English" aria-pressed="{{ isEn }}" onClick="{{ useEn }}">EN</button></div>
+<nav class="lp-auth" aria-label="Account"><button type="button" class="lp-in" onClick="{{ toSignin }}">Sign in</button><button type="button" class="lp-up" onClick="{{ toSignup }}">Create account</button></nav>
+</header></sc-if>
+<sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><svg class="lp-ridge" viewBox="0 0 1170 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="r1" d="M0 96L60 72L118 88L190 40L252 82L318 30L372 90L440 62L500 96L566 70L630 92L702 34L760 84L828 18L892 88L958 56L1020 96L1092 66L1170 90V160H0Z"/><path class="r2" d="M0 128L84 98L152 118L226 80L300 122L388 92L466 126L548 100L620 130L706 90L790 124L870 94L948 130L1034 96L1106 120L1170 104V160H0Z"/><path class="rt" d="M430 146L500 132L570 142L640 122L710 136L770 112"/><circle class="rd" cx="770" cy="112" r="6"/></svg><header class="x-top"><sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><button type="button" class="x-back" onClick="{{ toStart }}" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></sc-if><div class="r3-lang" role="group" aria-label="Language"><button type="button" lang="ro" aria-label="Română" aria-pressed="{{ isRo }}" onClick="{{ useRo }}">RO</button><button type="button" lang="en" aria-label="English" aria-pressed="{{ isEn }}" onClick="{{ useEn }}">EN</button></div><div class="ar-brand"><svg viewBox="-8 -13 116 116" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="square" aria-hidden="true"><path d="M86 78H38L10 60V50L48 12A24 24 0 1 1 65 53A14 14 0 0 1 65 25A7 7 0 0 1 65 39"/><circle cx="32" cy="52" r="4.5" fill="currentColor" stroke="none"/></svg><span class="ar-wm">ARGALI</span></div></header></sc-if>
+
+<sc-if value="{{ showTop }}" hint-placeholder-val="{{ true }}">
+<div class="{{ twoCls }}">
+
+<sc-if value="{{ isLanding }}" hint-placeholder-val="{{ true }}">
+<section class="r3-sec" style="padding-top: 12px" aria-labelledby="r3-h">
+<h1 id="r3-h" class="r3-h1">Your salary is not as big as you think.</h1>
+<p class="x-sub">Type your gross or your take-home. We take out the taxes. Nothing else.</p>
+<div class="r3-card">
+<div class="r3-seg" role="group" aria-label="Which salary do you know">
+<button type="button" aria-pressed="{{ isGross }}" onClick="{{ useGross }}">From my gross</button>
+<button type="button" aria-pressed="{{ isNet }}" onClick="{{ useNet }}">From take-home</button>
+</div>
+<div class="ar-fg">
+<label class="ar-fl" for="r3-in">{{ inLabel }}</label>
+<span class="ar-amtline"><input id="r3-in" class="ar-amtin" style="font-size: 64px" inputmode="numeric" autocomplete="off" value="{{ value }}" onChange="{{ onValue }}"><span class="ar-amtu">lei</span></span>
+</div>
+<div class="r3-out" aria-live="polite"><h2 class="x-h3">{{ outLabel }}</h2><b data-roll="out">{{ outValue }}<em>lei</em></b></div>
+<div class="r3-bar" role="img" aria-label="{{ taxAria }}"><span style="width: {{ netPct }}; background: var(--block-ok)"></span><span class="r3-stripes" style="width: {{ taxPct }}"></span></div>
+<div class="r3-tax">
+<div><span>Pension, CAS</span><b>−{{ cas }}</b></div>
+<div><span>Health, CASS</span><b>−{{ cass }}</b></div>
+<div><span>Income tax</span><b>−{{ tax }}</b></div>
+</div>
+<sc-if value="{{ hasNote }}" hint-placeholder-val="{{ false }}"><p class="x-err" role="status">{{ note }}</p></sc-if>
+</div>
+</section>
+</sc-if>
+
+<section class="r3-sec" aria-labelledby="r3-split">
+<h2 id="r3-split" class="x-h2">Now give every leu a job.</h2>
+<p class="x-sub">What you do with it decides your month. Split it before you spend it, savings included.</p>
+<div class="{{ statusCls }}" role="status"><b data-roll="left">{{ statusBig }}</b><span>{{ statusText }}</span></div>
+<div class="r3-blocks" role="img" aria-label="{{ blocksAria }}"><sc-for list="{{ blocks }}" as="b" hint-placeholder-count="47"><span class="r3-blk {{ b.cls }}"></span></sc-for></div>
+<p class="ar-note">{{ unitNote }}</p>
+<div>
+<sc-for list="{{ jobs }}" as="j" hint-placeholder-count="5">
+<div class="r3-job">
+<span class="r3-sw {{ j.cls }}" aria-hidden="true"></span>
+<label for="{{ j.id }}">{{ j.name }}</label>
+<button type="button" class="r3-step" onClick="{{ j.less }}" aria-label="{{ j.lessL }}">−</button>
+<input id="{{ j.id }}" class="r3-amt" inputmode="numeric" autocomplete="off" value="{{ j.value }}" onChange="{{ j.set }}">
+<button type="button" class="r3-step" onClick="{{ j.more }}" aria-label="{{ j.moreL }}">+</button>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ isLanding }}" hint-placeholder-val="{{ true }}"><p class="ar-note">In the app each job gets a monthly limit, and you see how close you are.</p></sc-if>
+<sc-if value="{{ isSplit }}" hint-placeholder-val="{{ false }}"><div style="padding-bottom: 20px"><button type="button" class="ar-cta" onClick="{{ toSignup }}">Keep this plan</button></div></sc-if>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLanding }}" hint-placeholder-val="{{ true }}">
+<div class="{{ threeCls }}">
+
+<section class="r3-sec" aria-labelledby="r3-goals">
+<h2 id="r3-goals" class="x-h2">Name what you are saving for.</h2>
+<p class="x-sub">“Some day” is not a plan. A goal has a price and a date.</p>
+<div class="r3-card">
+<div class="r3-chips" role="group" aria-label="Pick a goal"><sc-for list="{{ goals }}" as="g" hint-placeholder-count="4"><button type="button" class="r3-chip" aria-pressed="{{ g.on }}" onClick="{{ g.pick }}">{{ g.name }}</button></sc-for></div>
+<sc-if value="{{ isCustom }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 8px"><input class="ar-fld" aria-label="Name your goal" placeholder="Name your goal" value="{{ goalName }}" onChange="{{ onGoalName }}"><input class="ar-fld" style="width: 112px; flex: none" inputmode="numeric" aria-label="Price in lei" value="{{ goalCost }}" onChange="{{ onGoalCost }}"></div>
+</sc-if>
+<div class="r3-out"><h3 class="x-h3">{{ goalTitle }}</h3><b data-roll="goal">{{ goalPrice }}<em>lei</em></b></div>
+<div class="{{ climbCls }}" aria-hidden="true"><sc-for list="{{ climb }}" as="m" hint-placeholder-count="12"><span style="height: {{ m.h }}"></span></sc-for></div>
+<p aria-live="polite" style="font-weight: 600">{{ goalLine }}</p>
+</div>
+</section>
+
+<section class="r3-sec" aria-labelledby="r3-ch">
+<h2 id="r3-ch" class="x-h2">Prove it for one week.</h2>
+<p class="x-sub">Set a rule. Argali checks it against what you log. No ticking, no cheating.</p>
+<div class="r3-card">
+<div class="r3-chips" role="group" aria-label="Pick a challenge"><sc-for list="{{ rules }}" as="r"><button type="button" class="r3-chip" aria-pressed="{{ r.on }}" onClick="{{ r.pick }}">{{ r.name }}</button></sc-for></div>
+<sc-if value="{{ isCapRule }}"><div class="r3-out"><h3 class="x-h3">Going out this week</h3><b class="{{ capCls }}">{{ capSpent }}<em>{{ capOf }}</em></b></div>
+<div class="r3-capbar" role="img" aria-label="{{ capAria }}"><span class="{{ capCls }}" style="width: {{ capW }}"></span></div></sc-if>
+<sc-if value="{{ isDayRule }}"><div class="r3-days" role="list" aria-label="This week"><sc-for list="{{ week }}" as="d"><span class="r3-day {{ d.cls }}" role="listitem" aria-label="{{ d.label }}"><span aria-hidden="true">{{ d.k }}</span><em aria-hidden="true">{{ d.mk }}</em></span></sc-for></div></sc-if>
+<p aria-live="polite" style="font-weight: 600">{{ weekLine }}</p>
+<div class="r3-chips"><button type="button" class="r3-chip" onClick="{{ tryLog }}">{{ tryL }}</button><sc-if value="{{ tried }}"><button type="button" class="r3-chip" onClick="{{ tryUndo }}">Undo</button></sc-if></div>
+</div>
+</section>
+
+<section class="r3-sec" aria-labelledby="r3-sh">
+<h2 id="r3-sh" class="x-h2">Two salaries, one plan.</h2>
+<p class="x-sub">Share with your partner. No more “I thought you paid it”.</p>
+<div class="r3-card">
+<div style="display: flex; align-items: center; gap: 12px"><span style="display: flex; align-items: center"><span class="r3-av" aria-hidden="true">A</span><span class="r3-av is-b" aria-hidden="true">M</span></span><h3 class="x-h3">Shared this month</h3></div>
+<div class="r3-line"><span class="r3-mini" aria-hidden="true">A</span><span>Groceries<small>You paid</small></span><b>320</b></div>
+<div class="r3-line"><span class="r3-mini is-b" aria-hidden="true">M</span><span>Internet and power<small>Mihai paid</small></span><b>410</b></div>
+<div class="r3-line"><span class="r3-mini" aria-hidden="true">A</span><span>Dinner out<small>You paid</small></span><b>180</b></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 2px dashed var(--edge); padding-top: 12px"><p style="font-weight: 600" role="status">{{ oweLine }}</p><button type="button" class="r3-chip" onClick="{{ settle }}">{{ settleL }}</button></div>
+</div>
+<div class="r3-card">
+<div class="r3-out"><h3 class="x-h3">Seaside in June, together</h3></div>
+<div class="r3-bar" role="img" aria-label="1 100 of 3 000 lei saved: you 600, Mihai 500"><span style="width: 20%; background: var(--block-ok)"></span><span style="width: 16.7%; background: var(--ink)"></span><span class="r3-stripes" style="width: 63.3%"></span></div>
+<p class="ar-note">1 100 of 3 000 lei. You put in 600, Mihai 500.</p>
+</div>
+<p class="ar-note">You each keep your own daily limit. Argali only does the sums and never moves money between you.</p>
+</section>
+</div>
+
+<div class="r3-four">
+<section class="r3-sec" aria-labelledby="r3-more">
+<h2 id="r3-more" class="x-h2">The rest of Argali.</h2>
+<div class="r3-tiles">
+<div class="r3-tile"><h3>One number a day</h3><p>What is left to spend today. Blue is on track, orange is over.</p></div>
+<div class="r3-tile"><h3>Two taps to add</h3><p>Amount, then Add. Undo is there if you slip.</p></div>
+<div class="r3-tile"><h3>Import a statement</h3><p>CSV or PDF. You check the categories, then save.</p></div>
+<div class="r3-tile"><h3>Good weeks</h3><p>Five days or more under your limit counts.</p></div>
+</div>
+<div class="r3-end">
+<div class="r3-card" style="gap: 6px"><h3 class="x-h3">A tracker, never a wallet</h3><p class="ar-note">Argali does not hold or move your money, and does not log in to your bank.</p></div>
+<div class="r3-card" style="gap: 6px"><h3 class="x-h3">Who the maths is for</h3><p class="ar-note">One full-time job, no dependants, age 26 or over. Your payslip can differ.</p></div>
+<div class="r3-status" style="display: flex; flex-direction: column; gap: 12px; justify-content: center"><h3 class="x-h3">{{ endTitle }}</h3><button type="button" class="ar-cta r3-light-btn" onClick="{{ toSignup }}">Keep this plan</button></div>
+</div>
+</section>
+</div>
+<footer style="padding: 24px 20px 32px"><div class="r3-theme"><div class="r3-seg" role="group" aria-label="Theme"><button type="button" aria-pressed="{{ isDark }}" onClick="{{ useDark }}">Dark</button><button type="button" aria-pressed="{{ isLight }}" onClick="{{ useLight }}">Light</button></div></div>
+<p class="x-fine">Rates valid to 30 June 2027 (HG 146/2026, OUG 89/2025, OUG 54/2026), checked 23 Dec 2026. An estimate, not tax advice. Names and amounts in the Shared example are made up.</p></footer>
+</sc-if>
+
+<sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+<div class="x-body x-in" style="gap: 12px">
+<h1 class="x-h2">You made the plan. Now keep to it.</h1>
+<div class="r3-card" style="gap: 8px; padding: 14px 16px">
+<div class="r3-out"><span>Take-home</span><b style="font-size: 34px" data-roll="net">{{ netF }}<em>lei</em></b></div>
+<div class="r3-bar" role="img" aria-label="{{ blocksAria }}"><sc-for list="{{ parts }}" as="p" hint-placeholder-count="6"><span class="{{ p.cls }}" style="width: {{ p.w }}"></span></sc-for></div>
+<p class="ar-note">{{ planLine }}</p>
+</div>
+<div class="ar-fg"><label class="ar-fl" for="r3-em">Email</label><input id="r3-em" class="ar-fld" type="email" autocomplete="email" value="{{ email }}" onChange="{{ onEmail }}"></div>
+<div class="ar-fg"><label class="ar-fl" for="r3-pw">Password <i>(10 characters or more)</i></label><div class="x-pw"><input id="r3-pw" class="ar-fld" type="{{ pwType }}" autocomplete="new-password" value="{{ pw }}" onChange="{{ onPw }}"><button type="button" class="x-show" onClick="{{ togglePw }}">{{ showLabel }}</button></div></div>
+<sc-if value="{{ hasMsg }}" hint-placeholder-val="{{ false }}"><p class="x-err" role="status">{{ msg }}</p></sc-if>
+<button type="button" class="ar-cta" style="flex: none" onClick="{{ submitUp }}">Create account</button>
+<div class="x-or">or</div>
+<button type="button" class="ar-btn2" onClick="{{ oauth }}">Continue with Google</button>
+<button type="button" class="ar-btn2" onClick="{{ oauth }}">Continue with Apple</button>
+<button type="button" class="x-link" onClick="{{ toSignin }}">I already have an account</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSignin }}" hint-placeholder-val="{{ false }}">
+<div class="x-body x-in" style="padding-top: 20px">
+<h1 class="x-h1" style="font-size: 46px; line-height: 1.04">Did you stay under yesterday?</h1>
+<p class="x-sub">Sign in and find out.</p>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; height: 72px; align-items: end; margin: 8px 0">
+<span style="height: 54%; border-radius: 8px; background: var(--block-ok)"></span><span style="height: 70%; border-radius: 8px; background: var(--block-ok)"></span><span style="height: 46%; border-radius: 8px; background: var(--block-ok)"></span><span style="height: 100%; border-radius: 8px; background: var(--block-over)"></span><span style="height: 62%; border-radius: 8px; background: var(--block-ok)"></span><span style="height: 58%; border-radius: 8px; background: var(--block-ok)"></span><span style="height: 100%; border-radius: 8px; border: 2px dashed var(--edge)"></span>
+</div>
+<div class="ar-fg"><label class="ar-fl" for="r3-em2">Email</label><input id="r3-em2" class="ar-fld" type="email" autocomplete="email" value="{{ email }}" onChange="{{ onEmail }}"></div>
+<div class="ar-fg"><label class="ar-fl" for="r3-pw2">Password</label><div class="x-pw"><input id="r3-pw2" class="ar-fld" type="{{ pwType }}" autocomplete="current-password" value="{{ pw }}" onChange="{{ onPw }}"><button type="button" class="x-show" onClick="{{ togglePw }}">{{ showLabel }}</button></div></div>
+<sc-if value="{{ hasMsg }}" hint-placeholder-val="{{ false }}"><p class="x-err" role="status">{{ msg }}</p></sc-if>
+<button type="button" class="ar-cta" style="flex: none" onClick="{{ submitIn }}">Sign in</button>
+<div class="lp-links"><button type="button" class="x-link" onClick="{{ forgot }}">Forgot password</button><button type="button" class="x-link" onClick="{{ toSignup }}">Create an account</button></div>
+<div class="x-push">
+<button type="button" class="ar-btn2" onClick="{{ oauth }}">Continue with Google</button>
+<button type="button" class="ar-btn2" onClick="{{ oauth }}">Continue with Apple</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCode }}">
+<div class="x-body x-in" style="padding-top: 28px">
+<h1 class="x-h1">Check your email.</h1>
+<p class="x-sub">{{ codeText }}</p>
+<div class="ar-fg"><label class="ar-fl" for="r3-code">6-digit code</label><input id="r3-code" class="ar-fld r3-code" inputmode="numeric" autocomplete="one-time-code" value="{{ code }}" onChange="{{ onCode }}" onKeyDown="{{ codeKey }}"></div>
+<p class="ar-note">This is a prototype, so no email is sent. Any 6 digits work.</p>
+<sc-if value="{{ hasMsg }}"><p class="x-err" role="status">{{ msg }}</p></sc-if>
+<button type="button" class="ar-cta" style="flex: none" onClick="{{ confirmCode }}">Confirm</button>
+<button type="button" class="x-link" onClick="{{ resend }}">Send it again</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSetup }}">
+<div class="x-body x-in" style="gap: 14px">
+<h1 class="x-h2">One number a day. Set yours.</h1>
+<div class="r3-card">
+<div class="r3-out"><h3 class="x-h3">Daily limit</h3></div>
+<div class="r3-lim"><button type="button" class="r3-step" onClick="{{ limLess }}" aria-label="10 lei less">−</button><label class="r3-limv"><input class="r3-limin" inputmode="numeric" aria-label="Daily limit in lei" value="{{ limit }}" onChange="{{ onLimit }}"><em>lei a day</em></label><button type="button" class="r3-step" onClick="{{ limMore }}" aria-label="10 lei more">+</button></div>
+<p class="ar-note">{{ limWhy }}</p>
+<p class="ar-note">You can change it once a week, from Monday.</p>
+</div>
+<div class="r3-card">
+<div class="ar-fg"><label class="ar-fl" for="r3-bank">What does your bank show today?</label><input id="r3-bank" class="ar-fld" inputmode="numeric" value="{{ bank }}" onChange="{{ onBank }}"></div>
+<p class="ar-note">Argali does not log in to your bank. You tell it, and it keeps count from there.</p>
+</div>
+<sc-if value="{{ hasRule }}"><div class="r3-card"><div class="r3-out"><h3 class="x-h3">{{ ruleTitle }}</h3></div>
+<div class="r3-seg" role="group" aria-label="First challenge"><button type="button" aria-pressed="{{ ruleOn }}" onClick="{{ useRule }}">Start it today</button><button type="button" aria-pressed="{{ ruleOff }}" onClick="{{ skipRule }}">Not now</button></div></div></sc-if>
+<sc-if value="{{ hasMsg }}"><p class="x-err" role="status">{{ msg }}</p></sc-if>
+<button type="button" class="ar-cta" style="flex: none" onClick="{{ openApp }}">Open Argali</button>
+</div>
+</sc-if>
+
+</main>

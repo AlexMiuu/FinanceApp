@@ -90,3 +90,9 @@ export const timeOfDay = (iso: string | undefined): string | null => {
   if (!iso || !iso.includes("T")) return null
   return iso.slice(11, 16)
 }
+
+/** Today on the device's own calendar, for screens backed by the server rather than the sample month. */
+export function todayLocal(now = new Date()): ISODate {
+  const pad = (n: number) => String(n).padStart(2, "0")
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
+}

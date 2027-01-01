@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<!-- Ridge behind sign up, sign in, code and first day. Inline it so the CSS variables apply.
+     Fixed to the bottom, full width, height clamp(170px, 34vh, 340px), pointer-events none, behind the content. -->
+<style>.r1,.r2{fill:var(--block-ok,#2340d9)}.r1{opacity:.1}.r2{opacity:.12}.rt{fill:none;stroke:var(--accent,#8fadff);stroke-width:4;stroke-linecap:round;stroke-dasharray:.1 12;opacity:.35}.rd{fill:var(--accent,#8fadff);opacity:.55}</style>
+<path class="r1" d="M0 96L60 72L118 88L190 40L252 82L318 30L372 90L440 62L500 96L566 70L630 92L702 34L760 84L828 18L892 88L958 56L1020 96L1092 66L1170 90V160H0Z"/><path class="r2" d="M0 128L84 98L152 118L226 80L300 122L388 92L466 126L548 100L620 130L706 90L790 124L870 94L948 130L1034 96L1106 120L1170 104V160H0Z"/><path class="rt" d="M430 146L500 132L570 142L640 122L710 136L770 112"/><circle class="rd" cx="770" cy="112" r="6"/>
+</svg>

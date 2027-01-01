@@ -10,6 +10,7 @@ import {
 } from "@/domain/fixtures/november"
 import type { Bani, CategoryKey, Expense, Income, ISODate, LimitStep, PendingLimit, StatementRow } from "@/domain"
 import { lei, ownShare } from "@/domain"
+import type { FirstDay } from "./firstDay"
 
 /**
  * The app's data, and every action that changes it.
@@ -167,8 +168,39 @@ function movePartnerHalf(daily: AppData["partnerDaily"], before?: Expense, after
 let nextId = 0
 const newId = (prefix: string) => `${prefix}-${(nextId += 1)}`
 
-export function StoreProvider({ children, sharing }: { children: ReactNode; sharing?: SharingVariant }) {
-  const [data, setData] = useState<AppData>(() => initialData(sharing))
+/**
+ * First-day setup, applied on top of the sample month. The limit starts today, not
+ * next Monday: setting it for the first time is the one immediate limit change.
+ */
+function withFirstDay(data: AppData, firstDay: FirstDay): AppData {
+  return {
+    ...data,
+    limitHistory: [...data.limitHistory.filter((step) => step.from < data.today), { from: data.today, perDay: firstDay.limit }],
+    pendingLimit: null,
+    accountAnchor: firstDay.bank,
+    sinceAnchorExpenseIds: [],
+    sinceAnchorIncomeIds: [],
+    // Setup asked for the balance, so Home never shows the first-run balance card.
+    balanceConfirmed: true,
+    categoryLimits: { ...firstDay.categoryLimits },
+    targets: firstDay.goal
+      ? [...data.targets, { id: newId("t"), name: firstDay.goal.name, total: firstDay.goal.total, saved: 0 }]
+      : data.targets,
+  }
+}
+
+export function StoreProvider({
+  children,
+  sharing,
+  firstDay,
+}: {
+  children: ReactNode
+  sharing?: SharingVariant
+  firstDay?: FirstDay
+}) {
+  const [data, setData] = useState<AppData>(() =>
+    firstDay ? withFirstDay(initialData(sharing), firstDay) : initialData(sharing)
+  )
 
   /**
    * Applies a change and returns its reverse. Only the fields the change touched are

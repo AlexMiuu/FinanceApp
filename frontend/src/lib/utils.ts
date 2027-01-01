@@ -34,6 +34,21 @@ export const TYPE_STYLES = [
   "amount-focus",
   "unit",
   "unit-input",
+  // styles/argali-public.css
+  "landing-title",
+  "landing-title-wide",
+  "auth-title",
+  "section-title",
+  "section-title-wide",
+  "card-title",
+  "tile-title",
+  "calc-input",
+  "calc-result",
+  "split-status",
+  "code-input",
+  "lead",
+  "lead-wide",
+  "plan-figure",
 ]
 
 export const SPACING_NAMES = [

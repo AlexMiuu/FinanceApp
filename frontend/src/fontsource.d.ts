@@ -8,3 +8,6 @@
  * resolves to `index.css` in both.
  */
 declare module "@fontsource-variable/*"
+
+/** Zilla Slab has no variable build; its weight and subset files are imported one by one. */
+declare module "@fontsource/zilla-slab/*"

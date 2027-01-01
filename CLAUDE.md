@@ -7,6 +7,7 @@ Vite in `frontend/`, orchestrated by `docker-compose.yml`. `DESIGN.md` is the pr
 The frontend is being rebuilt from a design handoff. Those rules apply to frontend work:
 
 @handoff/CLAUDE.md
+@handoff-public/CLAUDE.md
 
 ## Where the handoff and this repo differ
 
@@ -39,10 +40,15 @@ my data" and "Delete my data" reach the backend. BUILD-PLAN step 9 replaces the 
   `?demo&sharing=nobody|invited|joined|active|even` picks a sharing state; `/_kit` shows the UI kit.
 - Layout: `src/ui` (components), `src/features/<screen>`, `src/app` (shell, providers, store, selectors).
 - Screens read figures from `src/app/selectors.ts`, which gets them from `src/domain`.
-- **A new `--text-*` or `--spacing-*` key in `argali-theme.css` must also be listed in `src/lib/utils.ts`.**
-  Otherwise `cn()` reads a type style as a colour and silently drops it. A test checks the two match.
-- The sign-in screen and the public salary calculator are still on the old ledger theme (`index.css`,
-  `src/components`). They are all that keeps it, and the `--ar-*` prefix, alive.
+- **A new `--text-*` or `--spacing-*` key in `argali-theme.css` or `argali-public.css` must also be listed
+  in `src/lib/utils.ts`.** Otherwise `cn()` reads a type style as a colour and silently drops it. A test checks.
+- The signed-out pages (landing, sign up, sign in, code check, first day) are built from `handoff-public/`, in
+  `src/features/public`. Their copy is `src/i18n/public-pages.json` (RO default, EN); their tokens are
+  `src/styles/argali-public.css`. Which screen a path shows is `resolveRoute` in `features/public/routing.ts`.
+  Sign up and sign in use the real register/login and Google; the code check and password reset are mocked
+  until BUILD-PLAN step 4, Apple is hidden, and first-day setup is applied to the mock store.
+- No screen uses the old ledger theme any more. Its CSS in `index.css` (and the shadcn dependencies) is dead
+  weight, and removing it is what lets the `--ar-*` prefix go.
 - `index.css` forces every button to 44px below 768px. Check target sizes above that width, or the rule
   hides a component that is too small.
 
@@ -53,7 +59,9 @@ my data" and "Delete my data" reach the backend. BUILD-PLAN step 9 replaces the 
   lose. `npm run logic-check` asserts this.
 - **Routing is hand-rolled** in `frontend/src/lib/route.ts` (`ROUTES`, `usePath`, `navigate`, `goBack`) and
   dispatched in `src/App.tsx` and `src/app/AppShell.tsx`. There is no router dependency; add routes there.
-- `npm test` runs the Vitest tests (domain, app logic, class merging). `npm run logic-check` is a separate
+- `npm test` runs the Vitest tests (domain, app logic, class merging); `npm run test:coverage` adds coverage,
+  and `npm run typecheck` checks the app and the strict domain module. CI runs each check as its own job
+  and publishes images only after the `ci-ok` job passes (`docs/ci-cd.md`). `npm run logic-check` is a separate
   pre-Vitest harness for the DOM-free lib modules; fold it into Vitest when convenient.
 
 ## Git

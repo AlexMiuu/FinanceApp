@@ -2,7 +2,10 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { SPACING_NAMES, TYPE_STYLES, cn } from '../../lib/utils'
 
-const theme = readFileSync(new URL('../../styles/argali-theme.css', import.meta.url), 'utf-8')
+// The app theme and the public pages' additions both declare utilities cn() must know.
+const theme = ['argali-theme.css', 'argali-public.css']
+  .map((file) => readFileSync(new URL(`../../styles/${file}`, import.meta.url), 'utf-8'))
+  .join('\n')
 const declared = (pattern: RegExp) => [...theme.matchAll(pattern)].map((m) => m[1]).sort()
 
 describe('merging design-system class names', () => {
