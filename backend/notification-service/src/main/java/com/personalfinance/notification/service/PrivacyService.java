@@ -35,6 +35,8 @@ public class PrivacyService {
     public void eraseUserData(UUID erasureRequestId, UUID userId) {
         requireUserId(userId);
         notifications.deleteByUserId(userId);
+        // What others were told because of this person (an invitation they sent) goes with them.
+        notifications.deleteSharingNotificationsCausedBy(userId.toString());
         events.publishEvent(new Events.ErasureCompleted(erasureRequestId, userId, "notification", Instant.now()));
     }
 

@@ -2,6 +2,7 @@ package com.personalfinance.expense.events;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -82,6 +83,20 @@ public final class Events {
     }
 
     /** Mirror of user-service's user.erasure.requested payload (consumed here). */
+    /** Mirror of sharing-service's sharing.expense.changed payload (consumed here). */
+    public record SharedExpenseChanged(UUID sharedExpenseId, UUID partnershipId, String status,
+            LocalDate occurredOn, String categoryKey, String note, List<SharedCharge> charges,
+            int version, Instant occurredAt) {
+    }
+
+    public record SharedCharge(UUID userId, long amount) {
+    }
+
+    /** Mirror of sharing-service's sharing.partnership.ended payload (consumed here). */
+    public record PartnershipEnded(UUID partnershipId, List<UUID> memberIds, String reason,
+            Instant occurredAt) {
+    }
+
     public record UserErasureRequested(UUID erasureRequestId, UUID userId, Instant occurredAt) {
     }
 }

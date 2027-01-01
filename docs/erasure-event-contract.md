@@ -94,8 +94,12 @@ privacy:
     # honestly PENDING until every service that holds data has actually
     # erased it, instead of flipping to COMPLETED the moment User and
     # Expense finish while three services still hold the user's rows.
-    expected-services: user,expense,report,quest,notification
+    expected-services: user,expense,report,quest,notification,sharing
 ```
+
+`sharing` was added with sharing-service (docs/shared-design.md §8). Its handler also deletes what the
+person shared with a partner, for both of them, and announces `sharing.partnership.ended` so the other
+services drop their copies.
 
 Implementation deliberately deviates from a `user,expense`-only default for the reason above.
 This means **M9 needs no config change** — §4 below is one step shorter than a strict

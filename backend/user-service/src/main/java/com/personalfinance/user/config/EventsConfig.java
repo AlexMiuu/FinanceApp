@@ -20,6 +20,7 @@ public class EventsConfig {
 
     public static final String EXCHANGE = "pf.events";
     public static final String ERASURE_COMPLETED_QUEUE = "user-service.erasure-completed";
+    public static final String PARTNERED_QUEUE = "user-service.sharing-partnered";
 
     @Bean
     TopicExchange eventsExchange() {
@@ -34,6 +35,16 @@ public class EventsConfig {
     @Bean
     Binding erasureCompletedBinding(Queue erasureCompletedQueue, TopicExchange eventsExchange) {
         return BindingBuilder.bind(erasureCompletedQueue).to(eventsExchange).with("user.erasure.completed");
+    }
+
+    @Bean
+    Queue partneredQueue() {
+        return new Queue(PARTNERED_QUEUE, true);
+    }
+
+    @Bean
+    Binding partneredBinding(Queue partneredQueue, TopicExchange eventsExchange) {
+        return BindingBuilder.bind(partneredQueue).to(eventsExchange).with("sharing.invitation.accepted");
     }
 
     @Bean

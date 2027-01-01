@@ -27,6 +27,7 @@ public class RouteConfig {
             @Value("${services.report.url:http://localhost:8083}") String reportUrl,
             @Value("${services.quest.url:http://localhost:8084}") String questUrl,
             @Value("${services.notification.url:http://localhost:8085}") String notificationUrl,
+            @Value("${services.sharing.url:http://localhost:8086}") String sharingUrl,
             PublicApiRateLimiterFilter publicApiRateLimiterFilter,
             AnonymousRateLimiterFilter anonymousRateLimiterFilter) {
         return builder.routes()
@@ -55,6 +56,9 @@ public class RouteConfig {
                 .route("notification-service", r -> r
                         .path("/api/v1/notifications/**", "/ws/**")
                         .uri(notificationUrl))
+                .route("sharing-service", r -> r
+                        .path("/api/v1/sharing/**")
+                        .uri(sharingUrl))
                 // M14/D6: the read-only, personal-access-token-scoped API. Each
                 // public path is routed to the same service that owns the
                 // equivalent internal endpoint, rate-limited per caller.

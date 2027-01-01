@@ -19,6 +19,8 @@ public class EventsConfig {
     public static final String EXCHANGE = "pf.events";
     public static final String USER_REGISTERED_QUEUE = "expense-service.user-registered";
     public static final String ERASURE_REQUESTED_QUEUE = "expense-service.user-erasure-requested";
+    public static final String SHARED_EXPENSE_QUEUE = "expense-service.shared-expense-changed";
+    public static final String PARTNERSHIP_ENDED_QUEUE = "expense-service.partnership-ended";
 
     @Bean
     TopicExchange eventsExchange() {
@@ -43,6 +45,26 @@ public class EventsConfig {
     @Bean
     Binding erasureRequestedBinding(Queue erasureRequestedQueue, TopicExchange eventsExchange) {
         return BindingBuilder.bind(erasureRequestedQueue).to(eventsExchange).with("user.erasure.requested");
+    }
+
+    @Bean
+    Queue sharedExpenseQueue() {
+        return new Queue(SHARED_EXPENSE_QUEUE, true);
+    }
+
+    @Bean
+    Binding sharedExpenseBinding(Queue sharedExpenseQueue, TopicExchange eventsExchange) {
+        return BindingBuilder.bind(sharedExpenseQueue).to(eventsExchange).with("sharing.expense.changed");
+    }
+
+    @Bean
+    Queue partnershipEndedQueue() {
+        return new Queue(PARTNERSHIP_ENDED_QUEUE, true);
+    }
+
+    @Bean
+    Binding partnershipEndedBinding(Queue partnershipEndedQueue, TopicExchange eventsExchange) {
+        return BindingBuilder.bind(partnershipEndedQueue).to(eventsExchange).with("sharing.partnership.ended");
     }
 
     @Bean

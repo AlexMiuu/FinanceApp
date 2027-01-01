@@ -38,7 +38,8 @@ public class WebhookListeners {
      * per service, and forwarding the original bytes is what lets the signature
      * cover exactly what the subscriber receives.
      */
-    @RabbitListener(queues = WebhookEventsConfig.FANOUT_QUEUE)
+    @RabbitListener(queues = WebhookEventsConfig.FANOUT_QUEUE,
+            containerFactory = WebhookEventsConfig.RAW_MESSAGE_LISTENER_FACTORY)
     public void onDomainEvent(Message message,
             @Header(AmqpHeaders.RECEIVED_ROUTING_KEY) String routingKey) {
         try {

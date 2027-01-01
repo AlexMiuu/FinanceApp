@@ -52,6 +52,7 @@ services:
       SERVICES_REPORT_URL: http://report-service:8083
       SERVICES_QUEST_URL: http://quest-service:8084
       SERVICES_NOTIFICATION_URL: http://notification-service:8085
+      SERVICES_SHARING_URL: http://sharing-service:8086
     restart: unless-stopped
     depends_on:
       - user-service
@@ -59,6 +60,7 @@ services:
       - report-service
       - quest-service
       - notification-service
+      - sharing-service
 
   user-service:
     <<: *service-defaults
@@ -114,6 +116,17 @@ services:
     environment:
       TZ: Europe/Bucharest
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/notifications_db
+      SPRING_RABBITMQ_HOST: rabbitmq
+      AUTH_JWKS_URI: http://user-service:8081/api/v1/auth/jwks
+
+  sharing-service:
+    <<: *service-defaults
+    build:
+      context: ./backend
+      args: { MODULE: sharing-service }
+    environment:
+      TZ: Europe/Bucharest
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/sharing_db
       SPRING_RABBITMQ_HOST: rabbitmq
       AUTH_JWKS_URI: http://user-service:8081/api/v1/auth/jwks
 
