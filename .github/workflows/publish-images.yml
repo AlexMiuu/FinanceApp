@@ -1,11 +1,15 @@
 # Builds every service image and pushes it to GitHub Container Registry, so the
 # server only ever pulls. Building on the box itself would have the Maven build
 # competing for memory with the six JVMs already running there.
+#
+# Called by CI once every check has passed on a push to main or dev, so no image is
+# published from a commit that failed its tests. Release tags (v*) and manual runs
+# publish directly: a tag points at a commit that already passed on main.
 name: Publish images
 
 on:
+  workflow_call:
   push:
-    branches: [main, dev]
     tags: ["v*"]
   workflow_dispatch:
 
@@ -42,6 +46,9 @@ jobs:
           - name: notification-service
             context: ./backend
             module: notification-service
+          - name: sharing-service
+            context: ./backend
+            module: sharing-service
           - name: frontend
             context: ./frontend
             module: ""

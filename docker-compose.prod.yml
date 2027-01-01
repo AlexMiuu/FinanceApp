@@ -91,6 +91,7 @@ services:
       SERVICES_REPORT_URL: http://report-service:8083
       SERVICES_QUEST_URL: http://quest-service:8084
       SERVICES_NOTIFICATION_URL: http://notification-service:8085
+      SERVICES_SHARING_URL: http://sharing-service:8086
       # The browser reaches the API same-origin through Caddy -> frontend nginx,
       # so this is a backstop rather than the load-bearing check.
       CORS_ALLOWED_ORIGINS: https://${ARGALI_DOMAIN}
@@ -100,6 +101,7 @@ services:
       - report-service
       - quest-service
       - notification-service
+      - sharing-service
 
   user-service:
     <<: *jvm
@@ -165,6 +167,19 @@ services:
     environment:
       <<: *jvm-env
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/notifications_db
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-finance}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: ${RABBITMQ_USER:-argali}
+      SPRING_RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+      AUTH_JWKS_URI: http://user-service:8081/api/v1/auth/jwks
+
+  sharing-service:
+    <<: *jvm
+    image: ${REGISTRY:-ghcr.io/alexmiuu/financeapp}/sharing-service:${TAG:-latest}
+    environment:
+      <<: *jvm-env
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/sharing_db
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-finance}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
       SPRING_RABBITMQ_HOST: rabbitmq

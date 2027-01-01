@@ -1,13 +1,54 @@
+# Every check runs as its own job, in parallel, so a run takes as long as its slowest check rather
+# than the sum of all of them, and a failure names exactly what broke. Images are published only
+# from here, and only after everything passed (see docs/ci-cd.md).
 name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
+  workflow_dispatch:
+
+# A new push to a pull request makes the previous run pointless; pushes to main and dev always finish.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
-  backend:
+  # What changed, so a frontend-only change does not wait for seven Maven builds and vice versa.
+  # Pushes to main and dev run everything: they are what gets published.
+  changes:
     runs-on: ubuntu-latest
+    outputs:
+      backend: ${{ github.event_name != 'pull_request' || steps.filter.outputs.backend == 'true' }}
+      frontend: ${{ github.event_name != 'pull_request' || steps.filter.outputs.frontend == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            backend:
+              - 'backend/**'
+              - '.github/**'
+            frontend:
+              - 'frontend/**'
+              - '.github/**'
+
+  # ── Backend: one job per service ──────────────────────────────────────────
+  backend:
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      # One service failing should not hide whether the others pass.
+      fail-fast: false
+      matrix:
+        module: [gateway, user-service, expense-service, report-service, quest-service, notification-service, sharing-service]
+    name: backend (${{ matrix.module }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -15,24 +56,154 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
-      - name: Build & test backend
-        run: mvn -B -f backend/pom.xml verify
+      # -am builds the parent pom too; the services do not depend on one another.
+      - name: Build, test and measure coverage
+        run: mvn -B -f backend/pom.xml -pl ${{ matrix.module }} -am verify
+      - name: Keep the coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.module }}
+          path: backend/${{ matrix.module }}/target/site/jacoco/
+          if-no-files-found: ignore
+          retention-days: 14
 
-  frontend:
+  # ── Frontend: one job per check ───────────────────────────────────────────
+  frontend-lint:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: ./.github/actions/setup-frontend
+      - run: npm run lint
+
+  frontend-typecheck:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-frontend
+      # The app, and the domain module under `strict` (tsconfig.domain.json).
+      - run: npm run typecheck
+
+  frontend-test:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-frontend
+      - name: Unit tests with coverage
+        run: npm run test:coverage
+      - name: Keep the coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          node-version: "20"
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - name: Install
-        run: npm ci
-      - name: Lint
-        run: npm run lint
-      - name: Build
-        run: npm run build
+          name: coverage-frontend
+          path: frontend/coverage/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  frontend-logic-check:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-frontend
+      # The browser-storage registry and the other DOM-free lib checks (CLAUDE.md).
+      - run: npm run logic-check
+
+  frontend-build:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-frontend
+      - run: npm run build
+      - name: Bundle size
+        run: |
+          npm run bundle-size | tee bundle-size.txt
+          { echo "## Bundle size"; echo '```'; cat bundle-size.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  # ── Deployment files ──────────────────────────────────────────────────────
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Both compose files parse and resolve
+        # The production file refuses to start without its secrets; placeholders are enough to check it.
+        env:
+          ARGALI_DOMAIN: ci.example.invalid
+          ACME_EMAIL: ci@example.invalid
+          POSTGRES_PASSWORD: ci
+          RABBITMQ_PASSWORD: ci
+          AUTH_JWT_PRIVATE_KEY_PEM: ci
+        run: |
+          docker compose -f docker-compose.yml config -q
+          docker compose -f docker-compose.prod.yml config -q
+
+  # ── Summary and the one required check ───────────────────────────────────
+  coverage:
+    needs: [backend, frontend-test]
+    if: always() && (needs.backend.result == 'success' || needs.frontend-test.result == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: coverage-*
+          path: coverage
+      - name: Coverage table in the run summary
+        run: |
+          reports=()
+          if [ "${{ needs.backend.result }}" = "success" ]; then
+            for m in gateway user-service expense-service report-service quest-service notification-service sharing-service; do
+              reports+=("jacoco:$m=coverage/coverage-$m/jacoco.xml")
+            done
+          fi
+          if [ "${{ needs.frontend-test.result }}" = "success" ]; then
+            reports+=("vitest:frontend=coverage/coverage-frontend/coverage-summary.json")
+          fi
+          { echo "## Coverage"; echo; python3 .github/scripts/coverage_summary.py "${reports[@]}"; } >> "$GITHUB_STEP_SUMMARY"
+
+  # Branch protection needs one stable name to require, whatever ran. Skipped jobs (nothing changed
+  # on that side) pass; a failure or cancellation anywhere fails this.
+  ci-ok:
+    if: always()
+    needs: [backend, frontend-lint, frontend-typecheck, frontend-test, frontend-logic-check, frontend-build, compose]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Everything that ran passed
+        run: |
+          echo '${{ toJSON(needs) }}'
+          if ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}; then
+            echo "A check failed or was cancelled."; exit 1
+          fi
+
+  # ── Publish only what passed ──────────────────────────────────────────────
+  images:
+    needs: ci-ok
+    if: github.event_name == 'push' && needs.ci-ok.result == 'success'
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/publish-images.yml

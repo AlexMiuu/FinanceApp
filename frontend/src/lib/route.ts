@@ -1,7 +1,7 @@
 // The smallest routing this app needs.
 //
-// Argali has the signed-in app's six flat screens and one page reachable without
-// an account (the salary calculator). Overlays are not routes; they manage their
+// Argali has the signed-in app's six flat screens and the signed-out pages
+// (landing, sign up, sign in, code check, first day; handoff-public). Overlays are not routes; they manage their
 // own history entry in ui/overlayHistory. A routing library would be a reasonable
 // call once paths need parameters or nesting; until then it would be more
 // dependency than routing, and the bundle is deliberately watched here
@@ -21,7 +21,14 @@ export const ROUTES = {
   goals: "/goals",
   shared: "/shared",
   profile: "/profile",
-  /** Romanian, because the search terms that should find this page are Romanian. */
+  /** Signed out, these are the public pages; signed in, `/signup` and `/signin` show Home. */
+  signup: "/signup",
+  signin: "/signin",
+  /** The 6-digit code after email sign-up. */
+  verify: "/verify",
+  /** First-day setup. The route stays until setup is finished (OPEN-QUESTIONS P3). */
+  setup: "/setup",
+  /** The old public calculator. The landing page replaced it; the path redirects to `/`. */
   salaryCalculator: "/calculator-salariu",
   /** The UI kit: every component, both themes, at text size 1.3. Dev only. */
   kit: "/_kit",
@@ -60,6 +67,17 @@ export function navigate(to: string): void {
     window.dispatchEvent(new Event("argali:navigate"))
   } catch {
     window.location.assign(to)
+  }
+}
+
+/** Client-side redirect: swaps the current history entry rather than adding one. */
+export function redirect(to: string): void {
+  if (currentPath() === to && !window.location.search) return
+  try {
+    window.history.replaceState(window.history.state, "", to)
+    window.dispatchEvent(new Event("argali:navigate"))
+  } catch {
+    window.location.replace(to)
   }
 }
 

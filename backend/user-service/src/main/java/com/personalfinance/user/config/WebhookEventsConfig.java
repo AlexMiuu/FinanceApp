@@ -12,6 +12,10 @@ import org.springframework.amqp.core.DirectExchange;
 import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.core.QueueBuilder;
 import org.springframework.amqp.core.TopicExchange;
+import org.springframework.amqp.rabbit.config.SimpleRabbitListenerContainerFactory;
+import org.springframework.amqp.rabbit.connection.ConnectionFactory;
+import org.springframework.amqp.support.converter.SimpleMessageConverter;
+import org.springframework.boot.autoconfigure.amqp.SimpleRabbitListenerContainerFactoryConfigurer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -38,6 +42,8 @@ public class WebhookEventsConfig {
 
     public static final String WEBHOOK_EXCHANGE = "pf.webhooks";
     public static final String FANOUT_QUEUE = "user-service.webhook-fanout";
+    /** Container factory for listeners that take the raw AMQP message and must not have its body converted. */
+    public static final String RAW_MESSAGE_LISTENER_FACTORY = "rawMessageListenerFactory";
     public static final String DELIVERY_QUEUE = "user-service.webhook-delivery";
     public static final String DEAD_QUEUE = "user-service.webhook-dead";
 
@@ -68,6 +74,23 @@ public class WebhookEventsConfig {
 
     public static String retryRoutingKey(int attempt) {
         return "retry." + attempt;
+    }
+
+    /**
+     * The fan-out forwards each event's original bytes, so its body must never be converted.
+     * With the service-wide JSON converter, Spring AMQP still converts the payload even for a
+     * listener that only takes the raw {@link org.springframework.amqp.core.Message}; with no typed
+     * parameter to infer from, Jackson falls back to the publisher's {@code __TypeId__} header, a
+     * class that exists only in the publishing service, and every event was rejected before the
+     * fan-out ran. A pass-through converter leaves the body as bytes.
+     */
+    @Bean(RAW_MESSAGE_LISTENER_FACTORY)
+    SimpleRabbitListenerContainerFactory rawMessageListenerFactory(SimpleRabbitListenerContainerFactoryConfigurer configurer,
+            ConnectionFactory connectionFactory) {
+        SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
+        configurer.configure(factory, connectionFactory);
+        factory.setMessageConverter(new SimpleMessageConverter());
+        return factory;
     }
 
     @Bean

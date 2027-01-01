@@ -1,0 +1,16 @@
+# Node and a clean install, shared by every frontend job so they cannot drift apart.
+name: Set up the frontend
+description: Node (the version the frontend image builds with) and npm ci, with the npm cache.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        # Same major as frontend/Dockerfile (node:22-alpine), so CI builds what ships.
+        node-version: "22"
+        cache: npm
+        cache-dependency-path: frontend/package-lock.json
+    - name: Install
+      shell: bash
+      working-directory: frontend
+      run: npm ci --no-audit --no-fund

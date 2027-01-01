@@ -1,0 +1,12 @@
+/* Argali public pages: tokens added on top of tokens.css. Import after it. Dark is the default. */
+:root, :root[data-theme="dark"] {
+  --job-home: #8fadff;
+  --on-block-ink: #14206b;
+}
+:root[data-theme="light"] {
+  --job-home: #6b8cf0;
+  --on-block-ink: #14206b;
+}
+:root {
+  --font-slab: "Zilla Slab", "Rockwell", "Roboto Slab", Georgia, serif;
+}

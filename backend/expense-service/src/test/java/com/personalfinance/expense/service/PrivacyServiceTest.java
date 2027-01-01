@@ -3,6 +3,7 @@ package com.personalfinance.expense.service;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.time.LocalDate;
@@ -34,6 +35,7 @@ class PrivacyServiceTest {
     private ExpenseRepository expenses;
     private CategoryRepository categories;
     private RecurringExpenseRepository recurringExpenses;
+    private SharedChargeService sharedCharges;
     private List<Object> published;
     private PrivacyService service;
 
@@ -42,10 +44,11 @@ class PrivacyServiceTest {
         expenses = mock(ExpenseRepository.class);
         categories = mock(CategoryRepository.class);
         recurringExpenses = mock(RecurringExpenseRepository.class);
+        sharedCharges = mock(SharedChargeService.class);
         published = new ArrayList<>();
 
         service = new PrivacyService(expenses, categories, recurringExpenses,
-                new ExpenseMapper(), new CategoryMapper(), new RecurringExpenseMapper(), published::add);
+                new ExpenseMapper(), new CategoryMapper(), new RecurringExpenseMapper(), sharedCharges, published::add);
     }
 
     @Test
@@ -59,6 +62,7 @@ class PrivacyServiceTest {
         order.verify(expenses).deleteByUserId(userId);
         order.verify(categories).deleteByUserIdAndParentIdIsNotNull(userId);
         order.verify(categories).deleteByUserId(userId);
+        verify(sharedCharges).eraseFor(userId);
 
         assertThat(published).singleElement().isInstanceOfSatisfying(Events.ErasureCompleted.class, event -> {
             assertThat(event.erasureRequestId()).isEqualTo(erasureRequestId);

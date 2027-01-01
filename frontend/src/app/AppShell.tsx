@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 import { ROUTES, goBack, navigate, usePath } from "@/lib/route"
 import type { CategoryKey, Expense } from "@/domain"
@@ -9,10 +9,14 @@ import { ActivityScreen } from "@/features/activity/ActivityScreen"
 import { InsightsScreen } from "@/features/insights/InsightsScreen"
 import { GoalsScreen } from "@/features/goals/GoalsScreen"
 import { SharedScreen } from "@/features/shared/SharedScreen"
+import { createDemoBackend } from "@/features/shared/demoBackend"
+import { sharingApi } from "@/lib/sharingApi"
 import { ProfileScreen, type AccountActions } from "@/features/profile/ProfileScreen"
 import { AddOverlay } from "@/features/add/AddOverlay"
 import { ImportSheet } from "@/features/import/ImportSheet"
-import { StoreProvider, type SharingVariant } from "./store"
+import { StoreProvider, useStore, type SharingVariant } from "./store"
+import { todayLocal } from "./dates"
+import type { FirstDay } from "./firstDay"
 import { MeProvider, type Me } from "./me"
 import { emptyFilters, type Filters } from "./activityFilters"
 import { DesktopTitle, ProfileHeader, SharedHeader, TabHeader } from "./Headers"
@@ -45,16 +49,22 @@ export default function AppShell({
   me,
   account,
   sharing,
+  demo = false,
+  firstDay,
 }: {
   me: Me
   account: AccountActions
   sharing?: SharingVariant
+  /** Development only: run Shared on its in-memory demo instead of sharing-service. */
+  demo?: boolean
+  /** Just finished first-day setup: start the store from what was chosen there. */
+  firstDay?: FirstDay
 }) {
   return (
     <MeProvider me={me}>
-      <StoreProvider sharing={sharing}>
+      <StoreProvider sharing={sharing} firstDay={firstDay}>
         <UndoToastProvider>
-          <Screens account={account} userName={me.name} />
+          <Screens account={account} userName={me.name} demoSharing={demo ? (sharing ?? "active") : null} />
         </UndoToastProvider>
       </StoreProvider>
     </MeProvider>
@@ -63,7 +73,15 @@ export default function AppShell({
 
 type Adding = { editing: Expense | null; split: boolean }
 
-function Screens({ account, userName }: { account: AccountActions; userName: string }) {
+function Screens({
+  account,
+  userName,
+  demoSharing,
+}: {
+  account: AccountActions
+  userName: string
+  demoSharing: SharingVariant | null
+}) {
   const path = usePath()
   const screen = SCREEN_AT[path] ?? "home"
   const mainRef = useRef<HTMLElement>(null)
@@ -76,6 +94,15 @@ function Screens({ account, userName }: { account: AccountActions; userName: str
   const [activity, setActivity] = useState<{ filters: Filters; visit: number }>({ filters: emptyFilters, visit: 0 })
 
   const openAdd = useCallback((split = false) => setAdding({ editing: null, split }), [])
+  // Shared is backed by sharing-service, not the mock store; the demo keeps the sample month's today.
+  const { data: storeData } = useStore()
+  const sharingBackend = useMemo(
+    () => (demoSharing ? createDemoBackend(demoSharing, storeData.today) : sharingApi),
+    // One backend per session: the demo holds its state in memory.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [demoSharing]
+  )
+  const sharingToday = demoSharing ? storeData.today : todayLocal()
   const closeAdd = useCallback(() => setAdding(null), [])
   const openImport = useCallback(() => {
     setAdding(null)
@@ -181,7 +208,7 @@ function Screens({ account, userName }: { account: AccountActions; userName: str
               )}
               {screen === "insights" && <InsightsScreen onOpenCategory={openCategory} />}
               {screen === "goals" && <GoalsScreen />}
-              {screen === "shared" && <SharedScreen onAddShared={() => openAdd(true)} />}
+              {screen === "shared" && <SharedScreen backend={sharingBackend} today={sharingToday} />}
               {screen === "profile" && <ProfileScreen account={account} onNavigate={go} />}
             </main>
           </div>

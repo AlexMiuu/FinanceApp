@@ -21,6 +21,7 @@ public class EventsConfig {
     public static final String WEATHER_QUEUE = "notification-service.weather-events";
     public static final String OATH_QUEUE = "notification-service.oath-events";
     public static final String ERASURE_REQUESTED_QUEUE = "notification-service.user-erasure-requested";
+    public static final String SHARING_QUEUE = "notification-service.sharing-events";
 
     @Bean
     TopicExchange eventsExchange() {
@@ -65,6 +66,31 @@ public class EventsConfig {
     @Bean
     Binding erasureRequestedBinding(Queue erasureRequestedQueue, TopicExchange eventsExchange) {
         return BindingBuilder.bind(erasureRequestedQueue).to(eventsExchange).with("user.erasure.requested");
+    }
+
+    @Bean
+    Queue sharingQueue() {
+        return new Queue(SHARING_QUEUE, true);
+    }
+
+    @Bean
+    Binding sharingInvitationBinding(Queue sharingQueue, TopicExchange eventsExchange) {
+        return BindingBuilder.bind(sharingQueue).to(eventsExchange).with("sharing.invitation.*");
+    }
+
+    @Bean
+    Binding sharingProposalBinding(Queue sharingQueue, TopicExchange eventsExchange) {
+        return BindingBuilder.bind(sharingQueue).to(eventsExchange).with("sharing.proposal.*");
+    }
+
+    @Bean
+    Binding sharingContributionBinding(Queue sharingQueue, TopicExchange eventsExchange) {
+        return BindingBuilder.bind(sharingQueue).to(eventsExchange).with("sharing.contribution.*");
+    }
+
+    @Bean
+    Binding sharingEndedBinding(Queue sharingQueue, TopicExchange eventsExchange) {
+        return BindingBuilder.bind(sharingQueue).to(eventsExchange).with("sharing.partnership.ended");
     }
 
     @Bean

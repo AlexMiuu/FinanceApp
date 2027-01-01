@@ -81,6 +81,29 @@ export const STORAGE_REGISTRY = {
     regenerableBecause:
       "a display preference that only ever adds to the OS prefers-reduced-motion setting; losing it falls back to what the OS already says",
   },
+  publicLanguage: {
+    name: "public-language",
+    area: "local",
+    perUser: false,
+    cap: 1,
+    eviction: "scalar, overwritten in place",
+    regenerableBecause:
+      "the RO | EN choice on the signed-out pages; losing it falls back to Romanian, the default for everyone",
+  },
+  // The plan a visitor makes on the landing page (salary, split, goal, challenge) and
+  // how far through sign-up they are. Session storage because it must survive a reload
+  // and the Google redirect, but not outlive the tab; it never goes into a URL, a log
+  // or analytics (handoff-public/CLAUDE.md rule 6).
+  publicPlan: {
+    name: "public-plan",
+    area: "session",
+    perUser: false,
+    cap: 1,
+    eviction:
+      "one object, overwritten in place; cleared when first-day setup is saved or an existing account signs in, and by the browser when the tab closes",
+    regenerableBecause:
+      "a demo the visitor can redo in a minute; what setup keeps from it is sent to the app when setup finishes",
+  },
 } as const satisfies Record<string, StorageEntry>
 
 type RegisteredEntry = (typeof STORAGE_REGISTRY)[keyof typeof STORAGE_REGISTRY]
@@ -120,6 +143,17 @@ export function writeStored<T>(entry: RegisteredEntry, value: T, userId?: string
     store.setItem(fullKey(entry, userId), JSON.stringify(value))
   } catch {
     /* quota exceeded or storage blocked — the cached value simply does not update */
+  }
+}
+
+/** Drops one entry. Best-effort, like writes. */
+export function removeStored(entry: RegisteredEntry, userId?: string): void {
+  const store = area(entry)
+  if (!store) return
+  try {
+    store.removeItem(fullKey(entry, userId))
+  } catch {
+    /* storage blocked — nothing to remove */
   }
 }
 

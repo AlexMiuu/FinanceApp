@@ -36,7 +36,8 @@ privacy:
     # erasure request must stay honestly PENDING rather than flip to
     # COMPLETED while their rows are still untouched. M9 adds the handlers
     # that make these acks actually arrive — see docs/erasure-event-contract.md.
-    expected-services: user,expense,report,quest,notification
+    # sharing: deletes everything a person shared, the partner's side included (docs/shared-design.md D5).
+    expected-services: user,expense,report,quest,notification,sharing
 
 management:
   endpoints:

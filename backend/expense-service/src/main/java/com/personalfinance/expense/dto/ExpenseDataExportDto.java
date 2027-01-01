@@ -5,5 +5,6 @@ import java.util.List;
 public record ExpenseDataExportDto(
         List<CategoryDto> categories,
         List<ExpenseDto> expenses,
-        List<RecurringExpenseDto> recurringExpenses) {
+        List<RecurringExpenseDto> recurringExpenses,
+        List<SharedChargeDto> sharedCharges) {
 }

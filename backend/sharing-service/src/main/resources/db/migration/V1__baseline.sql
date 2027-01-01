@@ -1,0 +1,2 @@
+-- Flyway baseline for sharing_db (docs/shared-design.md).
+-- Intentionally empty: establishes the migration chain.

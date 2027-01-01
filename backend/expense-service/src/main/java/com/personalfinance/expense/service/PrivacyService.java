@@ -28,6 +28,7 @@ public class PrivacyService {
     private final ExpenseMapper expenseMapper;
     private final CategoryMapper categoryMapper;
     private final RecurringExpenseMapper recurringExpenseMapper;
+    private final SharedChargeService sharedCharges;
     private final ApplicationEventPublisher events;
 
     /**
@@ -43,6 +44,8 @@ public class PrivacyService {
      */
     @Transactional
     public void eraseUserData(UUID erasureRequestId, UUID userId) {
+        // The partner's copies go when sharing-service ends the partnership (sharing.partnership.ended).
+        sharedCharges.eraseFor(userId);
         recurringExpenses.deleteByUserId(userId);
         expenses.deleteByUserId(userId);
         categories.deleteByUserIdAndParentIdIsNotNull(userId);
@@ -55,6 +58,7 @@ public class PrivacyService {
         return new ExpenseDataExportDto(
                 categoryMapper.toDtos(categories.findByUserIdOrderByNameAsc(userId)),
                 expenseMapper.toDtos(expenses.findByUserId(userId)),
-                recurringExpenseMapper.toDtos(recurringExpenses.findByUserIdOrderByCreatedAtAsc(userId)));
+                recurringExpenseMapper.toDtos(recurringExpenses.findByUserIdOrderByCreatedAtAsc(userId)),
+                sharedCharges.exportFor(userId));
     }
 }

@@ -32,6 +32,7 @@ or payment credentials.
 | `categories` | User-defined expense categories/subcategories, including the "mandatory" flag | Contract necessity — expense tracking cannot function without categorization | Life of the account | `GET /api/v1/expenses/export/me` for export; on `user.erasure.requested`, the listener deletes all rows for the user before publishing `user.erasure.completed` |
 | `expenses` | Individual recorded expenses: amount (bani), category, date, note, source (`MANUAL` / future `BANK_IMPORT`) | Contract necessity — this is the core function of the app | Life of the account | Same listener, same event |
 | `recurring_expenses` | Recurring expense templates (amount, category, cadence, next-run) that auto-post monthly occurrences | Contract necessity — an extension of core expense tracking | Life of the account | Same listener, same event |
+| `shared_charges`, `shared_expense_versions` | Event-fed copy of what each shared expense counts against this person's day (their part in bani, category key, note, date, status) | Consent — part of the optional Shared feature | While the partnership lasts | Exported with the rest; erased with the user; both partners' rows deleted on `sharing.partnership.ended` |
 
 ## `reports_db` (Report Service)
 
@@ -58,6 +59,24 @@ is the one table of genuinely user-authored content in this database.
 An oath records an *intention* rather than a transaction, and is deliberately never written to
 `expenses_db`: no money changed hands when it was made. `matched_expense_id` points at a row in
 this service's local `expense_projection`, so erasing the user clears both sides together.
+
+## `sharing_db` (Sharing Service)
+
+Shared is optional: nothing here exists until a person opens it. Between two partners, each sees the
+other's name, **monthly income total**, shared expenses (with who paid, the split and its history) and
+shared goals; nothing else of the other's (docs/shared-design.md D6).
+
+| Data class | What it is | Lawful basis | Retention period | Erasure mechanism |
+|---|---|---|---|---|
+| `invite_codes` | The person's invite code and their display name | Consent — created when the person opens Shared | Life of the account | `GET /api/v1/sharing/export/me` for export; deleted on `user.erasure.requested`, then `user.erasure.completed` with `service=sharing` |
+| `invitations` | Who invited whom, both display names, status and times | Consent | Life of the account | Every invitation to or from the person is deleted on erasure |
+| `partnerships`, `partnership_members` | The link between two people and their names | Consent — both people agreed (invitation accepted) | Until either leaves or erases | Leaving or erasure deletes the partnership and, by cascade, everything below — **for both people** (D5) |
+| `shared_goals`, `goal_contributions` | Goals saved for together, and every amount each person put in or took out (with optional notes), append-only | Consent | Until either leaves or erases | Cascade from the partnership, as above |
+| `shared_expenses`, `expense_shares`, `proposals`, `proposal_responses`, `settlements` | Shared expenses, the agreed split per person, every proposal and answer about them, and settle-ups | Consent | Until either leaves or erases | Cascade from the partnership, as above |
+| `income_projection` | Each partner's normalised monthly income (bani), copied from `income.updated` | Consent — shown to the partner and used for the fair-split suggestion | Only while the person is in a partnership | Deleted when the partnership ends and on erasure; never stored for anyone not sharing |
+
+Notification Service deletes the Shared notifications about a partnership when it ends, and those a
+person caused for others (such as an invitation) when that person is erased.
 
 ## Browser storage (Argali web client)
 

@@ -87,6 +87,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     document.documentElement.style.setProperty("--ar-ts", String(textSize))
   }, [textSize])
 
+  // Lets plain CSS animations (the public pages') honour the Profile switch too.
+  useEffect(() => {
+    if (reduceMotion) document.documentElement.dataset.motion = "off"
+    else delete document.documentElement.dataset.motion
+  }, [reduceMotion])
+
   const setTheme = useCallback((next: Theme) => {
     setThemeState(next)
     writeStored(STORAGE_REGISTRY.theme, next)

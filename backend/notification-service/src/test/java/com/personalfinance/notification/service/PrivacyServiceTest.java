@@ -46,6 +46,7 @@ class PrivacyServiceTest {
         service.eraseUserData(erasureRequestId, userId);
 
         verify(notifications).deleteByUserId(userId);
+        verify(notifications).deleteSharingNotificationsCausedBy(userId.toString());
         assertThat(published).singleElement().isInstanceOfSatisfying(Events.ErasureCompleted.class, event -> {
             assertThat(event.erasureRequestId()).isEqualTo(erasureRequestId);
             assertThat(event.userId()).isEqualTo(userId);

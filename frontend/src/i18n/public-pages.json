@@ -1,0 +1,666 @@
+{
+  "nav.account": {
+    "en": "Account",
+    "ro": "Cont"
+  },
+  "nav.signin": {
+    "en": "Sign in",
+    "ro": "Intră în cont"
+  },
+  "nav.signup": {
+    "en": "Create account",
+    "ro": "Creează cont"
+  },
+  "nav.back": {
+    "en": "Back",
+    "ro": "Înapoi"
+  },
+  "nav.language": {
+    "en": "Language",
+    "ro": "Limbă"
+  },
+  "nav.theme": {
+    "en": "Theme",
+    "ro": "Temă"
+  },
+  "nav.dark": {
+    "en": "Dark",
+    "ro": "Întunecată"
+  },
+  "nav.light": {
+    "en": "Light",
+    "ro": "Luminoasă"
+  },
+  "common.lei": {
+    "en": "lei",
+    "ro": "lei"
+  },
+  "common.undo": {
+    "en": "Undo",
+    "ro": "Anulează"
+  },
+  "common.or": {
+    "en": "or",
+    "ro": "sau"
+  },
+  "hero.title": {
+    "en": "Your salary is not as big as you think.",
+    "ro": "Salariul tău nu e atât de mare pe cât crezi."
+  },
+  "hero.sub": {
+    "en": "Type your gross or your take-home. We take out the taxes. Nothing else.",
+    "ro": "Scrie brutul sau netul. Scădem taxele. Nimic altceva."
+  },
+  "calc.which": {
+    "en": "Which salary do you know",
+    "ro": "Ce salariu știi"
+  },
+  "calc.fromGross": {
+    "en": "From my gross",
+    "ro": "Din brut"
+  },
+  "calc.fromNet": {
+    "en": "From take-home",
+    "ro": "Din net"
+  },
+  "calc.grossLabel": {
+    "en": "Gross salary, per month",
+    "ro": "Salariul brut, pe lună"
+  },
+  "calc.netLabel": {
+    "en": "Take-home, per month",
+    "ro": "Salariul net, pe lună"
+  },
+  "calc.youTake": {
+    "en": "You take home",
+    "ro": "Rămâi în mână cu"
+  },
+  "calc.yourGross": {
+    "en": "Your gross is",
+    "ro": "Brutul tău e"
+  },
+  "calc.cas": {
+    "en": "Pension, CAS",
+    "ro": "Pensie, CAS"
+  },
+  "calc.cass": {
+    "en": "Health, CASS",
+    "ro": "Sănătate, CASS"
+  },
+  "calc.incomeTax": {
+    "en": "Income tax",
+    "ro": "Impozit pe venit"
+  },
+  "calc.barLabel": {
+    "en": "Of {grossLei} gross, {net} is yours and {tax} is tax.",
+    "ro": "Din {grossLei} brut, {net} sunt ai tăi și {tax} sunt taxe."
+  },
+  "calc.belowMinimum": {
+    "en": "Below the full-time minimum, 4 325 gross or 2 699 take-home, part-time rules apply. Treat these taxes as rough.",
+    "ro": "Sub minimul pe normă întreagă, 4 325 brut sau 2 699 net, se aplică regulile pentru timp parțial. Ia taxele ca orientative."
+  },
+  "split.title": {
+    "en": "Now give every leu a job.",
+    "ro": "Acum dă fiecărui leu o treabă."
+  },
+  "split.sub": {
+    "en": "What you do with it decides your month. Split it before you spend it, savings included.",
+    "ro": "Ce faci cu el îți hotărăște luna. Împarte-l înainte să-l cheltui, cu tot cu economii."
+  },
+  "split.none": {
+    "en": "without a job yet. Money with no job disappears.",
+    "ro": "fără o treabă încă. Banii fără treabă dispar."
+  },
+  "split.some": {
+    "en": "still without a job.",
+    "ro": "încă fără o treabă."
+  },
+  "split.all": {
+    "en": "left without a job. Every leu is spoken for.",
+    "ro": "fără treabă. Fiecare leu are un rost."
+  },
+  "split.over": {
+    "en": "over. You cannot spend the same leu twice.",
+    "ro": "în plus. Nu poți cheltui același leu de două ori."
+  },
+  "split.squareNote": {
+    "en": "One square is {unitLei}.",
+    "ro": "Un pătrat înseamnă {unitLei}."
+  },
+  "split.squareNoteSmaller": {
+    "en": "One square is {unitLei}. The last one is smaller.",
+    "ro": "Un pătrat înseamnă {unitLei}. Ultimul e mai mic."
+  },
+  "split.gridLabel": {
+    "en": "{used} of {netLei} given a job: Rent and bills {home}, Food {food}, Transport {transport}, Fun {fun}, Savings {savings}.",
+    "ro": "{used} din {netLei} cu o treabă: chirie și facturi {home}, mâncare {food}, transport {transport}, distracție {fun}, economii {savings}."
+  },
+  "job.home": {
+    "en": "Rent and bills",
+    "ro": "Chirie și facturi"
+  },
+  "job.food": {
+    "en": "Food",
+    "ro": "Mâncare"
+  },
+  "job.transport": {
+    "en": "Transport",
+    "ro": "Transport"
+  },
+  "job.fun": {
+    "en": "Fun",
+    "ro": "Distracție"
+  },
+  "job.savings": {
+    "en": "Savings",
+    "ro": "Economii"
+  },
+  "split.takeFrom": {
+    "en": "Take {unitLei} from {job}",
+    "ro": "Ia {unitLei} de la {job}"
+  },
+  "split.addTo": {
+    "en": "Add {unitLei} to {job}",
+    "ro": "Adaugă {unitLei} la {job}"
+  },
+  "split.inApp": {
+    "en": "In the app each job gets a monthly limit, and you see how close you are.",
+    "ro": "În aplicație, fiecare treabă primește o limită lunară și vezi cât de aproape ești."
+  },
+  "goals.title": {
+    "en": "Name what you are saving for.",
+    "ro": "Spune pentru ce strângi."
+  },
+  "goals.sub": {
+    "en": "“Some day” is not a plan. A goal has a price and a date.",
+    "ro": "„Cândva” nu e un plan. Un obiectiv are un preț și o dată."
+  },
+  "goals.pick": {
+    "en": "Pick a goal",
+    "ro": "Alege un obiectiv"
+  },
+  "goals.holiday": {
+    "en": "Holiday",
+    "ro": "Vacanță"
+  },
+  "goals.cushion": {
+    "en": "Emergency cushion",
+    "ro": "Fond de urgență"
+  },
+  "goals.coat": {
+    "en": "Winter coat",
+    "ro": "Geacă de iarnă"
+  },
+  "goals.own": {
+    "en": "Your own",
+    "ro": "Altceva"
+  },
+  "goals.ownName": {
+    "en": "Name your goal",
+    "ro": "Numește obiectivul"
+  },
+  "goals.ownPrice": {
+    "en": "Price in lei",
+    "ro": "Prețul în lei"
+  },
+  "goals.ownFallback": {
+    "en": "Your goal",
+    "ro": "Obiectivul tău"
+  },
+  "goals.noPrice": {
+    "en": "Give it a price.",
+    "ro": "Dă-i un preț."
+  },
+  "goals.noSavings": {
+    "en": "Put something in Savings and it gets a date.",
+    "ro": "Pune ceva la Economii și primește o dată."
+  },
+  "goals.date": {
+    "en": "At {amountLei} a month you get there in {monthsCount}, {month} {year}.",
+    "ro": "Cu {amountLei} pe lună ajungi în {monthsCount}, în {month} {year}."
+  },
+  "challenge.title": {
+    "en": "Prove it for one week.",
+    "ro": "Dovedește o săptămână."
+  },
+  "challenge.sub": {
+    "en": "Set a rule. Argali checks it against what you log. No ticking, no cheating.",
+    "ro": "Pune o regulă. Argali o verifică din ce notezi. Fără bifat, fără trișat."
+  },
+  "challenge.pick": {
+    "en": "Pick a challenge",
+    "ro": "Alege o provocare"
+  },
+  "challenge.noDelivery": {
+    "en": "No food delivery",
+    "ro": "Fără livrări de mâncare"
+  },
+  "challenge.noTaxis": {
+    "en": "No taxis",
+    "ro": "Fără taxi"
+  },
+  "challenge.cook": {
+    "en": "Cook at home",
+    "ro": "Gătești acasă"
+  },
+  "challenge.cap": {
+    "en": "Weekly cap",
+    "ro": "Plafon săptămânal"
+  },
+  "challenge.week": {
+    "en": "This week",
+    "ro": "Săptămâna asta"
+  },
+  "challenge.sixKept": {
+    "en": "Six days kept. One to go.",
+    "ro": "Șase zile ținute. Mai e una."
+  },
+  "challenge.logDelivery": {
+    "en": "Log a Glovo order",
+    "ro": "Notează o comandă Glovo"
+  },
+  "challenge.logTaxi": {
+    "en": "Log a taxi",
+    "ro": "Notează un taxi"
+  },
+  "challenge.logLunch": {
+    "en": "Log a lunch out",
+    "ro": "Notează un prânz în oraș"
+  },
+  "challenge.logDinner": {
+    "en": "Add a 40 lei dinner",
+    "ro": "Adaugă o cină de 40 de lei"
+  },
+  "challenge.brokeDelivery": {
+    "en": "Broken today: Glovo, 54 lei.",
+    "ro": "Încălcată azi: Glovo, 54 de lei."
+  },
+  "challenge.brokeTaxi": {
+    "en": "Broken today: Bolt, 31 lei.",
+    "ro": "Încălcată azi: Bolt, 31 de lei."
+  },
+  "challenge.brokeLunch": {
+    "en": "Broken today: lunch out, 38 lei.",
+    "ro": "Încălcată azi: prânz în oraș, 38 de lei."
+  },
+  "challenge.capTitle": {
+    "en": "Going out this week",
+    "ro": "Ieșiri săptămâna asta"
+  },
+  "challenge.capOf": {
+    "en": "of 150 lei",
+    "ro": "din 150 de lei"
+  },
+  "challenge.capLabel": {
+    "en": "{spent} of 150 lei used",
+    "ro": "{spent} din 150 de lei folosiți"
+  },
+  "challenge.capLeft": {
+    "en": "{amountLei} left before the cap.",
+    "ro": "Mai ai {amountLei} până la plafon."
+  },
+  "challenge.capOver": {
+    "en": "{amountLei} over the cap. Argali says so right away.",
+    "ro": "{amountLei} peste plafon. Argali îți spune pe loc."
+  },
+  "challenge.setupCap": {
+    "en": "Going out under 150 lei this week",
+    "ro": "Ieșiri sub 150 de lei săptămâna asta"
+  },
+  "shared.title": {
+    "en": "Two salaries, one plan.",
+    "ro": "Două salarii, un plan."
+  },
+  "shared.sub": {
+    "en": "Share with your partner. No more “I thought you paid it”.",
+    "ro": "Împarte cu partenerul. Gata cu „credeam că ai plătit tu”."
+  },
+  "shared.month": {
+    "en": "Shared this month",
+    "ro": "Comun luna asta"
+  },
+  "shared.youPaid": {
+    "en": "You paid",
+    "ro": "Ai plătit tu"
+  },
+  "shared.partnerPaid": {
+    "en": "Mihai paid",
+    "ro": "A plătit Mihai"
+  },
+  "shared.groceries": {
+    "en": "Groceries",
+    "ro": "Cumpărături"
+  },
+  "shared.internet": {
+    "en": "Internet and power",
+    "ro": "Internet și curent"
+  },
+  "shared.dinner": {
+    "en": "Dinner out",
+    "ro": "Cină în oraș"
+  },
+  "shared.owes": {
+    "en": "Mihai owes you 45 lei",
+    "ro": "Mihai îți datorează 45 de lei"
+  },
+  "shared.settle": {
+    "en": "Settle up",
+    "ro": "Am decontat"
+  },
+  "shared.settled": {
+    "en": "Settled. Nothing owed.",
+    "ro": "Decontat. Nimic de dat."
+  },
+  "shared.goalTitle": {
+    "en": "Seaside in June, together",
+    "ro": "La mare în iunie, împreună"
+  },
+  "shared.goalBar": {
+    "en": "1 100 of 3 000 lei saved: you 600, Mihai 500",
+    "ro": "1 100 din 3 000 de lei strânși: tu 600, Mihai 500"
+  },
+  "shared.goalNote": {
+    "en": "1 100 of 3 000 lei. You put in 600, Mihai 500.",
+    "ro": "1 100 din 3 000 de lei. Tu ai pus 600, Mihai 500."
+  },
+  "shared.note": {
+    "en": "You each keep your own daily limit. Argali only does the sums and never moves money between you.",
+    "ro": "Fiecare își păstrează limita zilnică. Argali doar socotește și nu mută niciodată bani între voi."
+  },
+  "more.title": {
+    "en": "The rest of Argali.",
+    "ro": "Restul din Argali."
+  },
+  "more.numberTitle": {
+    "en": "One number a day",
+    "ro": "Un număr pe zi"
+  },
+  "more.numberText": {
+    "en": "What is left to spend today. Blue is on track, orange is over.",
+    "ro": "Cât mai ai de cheltuit azi. Albastru ești în grafic, portocaliu ai depășit."
+  },
+  "more.tapsTitle": {
+    "en": "Two taps to add",
+    "ro": "Două atingeri și gata"
+  },
+  "more.tapsText": {
+    "en": "Amount, then Add. Undo is there if you slip.",
+    "ro": "Suma, apoi Adaugă. Poți anula dacă greșești."
+  },
+  "more.importTitle": {
+    "en": "Import a statement",
+    "ro": "Importă un extras"
+  },
+  "more.importText": {
+    "en": "CSV or PDF. You check the categories, then save.",
+    "ro": "CSV sau PDF. Verifici categoriile, apoi salvezi."
+  },
+  "more.weeksTitle": {
+    "en": "Good weeks",
+    "ro": "Săptămâni bune"
+  },
+  "more.weeksText": {
+    "en": "Five days or more under your limit counts.",
+    "ro": "Contează de la cinci zile sub limită în sus."
+  },
+  "more.trackerTitle": {
+    "en": "A tracker, never a wallet",
+    "ro": "Ține evidența, nu banii"
+  },
+  "more.trackerText": {
+    "en": "Argali does not hold or move your money, and does not log in to your bank.",
+    "ro": "Argali nu îți ține și nu îți mută banii și nu intră în contul tău bancar."
+  },
+  "more.mathTitle": {
+    "en": "Who the maths is for",
+    "ro": "Pentru cine e calculul"
+  },
+  "more.mathText": {
+    "en": "One full-time job, no dependants, age 26 or over. Your payslip can differ.",
+    "ro": "Un singur job cu normă întreagă, fără persoane în întreținere, de la 26 de ani. Fluturașul tău poate diferi."
+  },
+  "end.planned": {
+    "en": "Your plan has {usedLei} spoken for.",
+    "ro": "În planul tău, {usedLei} au deja un rost."
+  },
+  "end.waiting": {
+    "en": "{netLei} is waiting for a plan.",
+    "ro": "{netLei} așteaptă un plan."
+  },
+  "end.keep": {
+    "en": "Keep this plan",
+    "ro": "Păstrează planul"
+  },
+  "footer.rates": {
+    "en": "Rates valid to 30 June 2027 (HG 146/2026, OUG 89/2025, OUG 54/2026), checked 23 Dec 2026. An estimate, not tax advice. Names and amounts in the Shared example are made up.",
+    "ro": "Cote valabile până la 30 iunie 2027 (HG 146/2026, OUG 89/2025, OUG 54/2026), verificate la 23 dec. 2026. E o estimare, nu consultanță fiscală. Numele și sumele din exemplul comun sunt inventate."
+  },
+  "signup.title": {
+    "en": "You made the plan. Now keep to it.",
+    "ro": "Ai făcut planul. Acum ține-te de el."
+  },
+  "signup.takeHome": {
+    "en": "Take-home",
+    "ro": "Net"
+  },
+  "signup.nothingSplit": {
+    "en": "Nothing split yet. You can do it after signing up.",
+    "ro": "Nimic împărțit încă. O poți face după ce îți creezi contul."
+  },
+  "signup.planLeft": {
+    "en": "Savings {savingsLei}. {leftLei} without a job.",
+    "ro": "Economii {savingsLei}. {leftLei} fără o treabă."
+  },
+  "signup.planOver": {
+    "en": "Savings {savingsLei}. {overLei} over.",
+    "ro": "Economii {savingsLei}. {overLei} în plus."
+  },
+  "form.email": {
+    "en": "Email",
+    "ro": "E-mail"
+  },
+  "form.password": {
+    "en": "Password",
+    "ro": "Parolă"
+  },
+  "form.passwordHint": {
+    "en": "(10 characters or more)",
+    "ro": "(minimum 10 caractere)"
+  },
+  "form.show": {
+    "en": "Show",
+    "ro": "Arată"
+  },
+  "form.hide": {
+    "en": "Hide",
+    "ro": "Ascunde"
+  },
+  "signup.submit": {
+    "en": "Create account",
+    "ro": "Creează cont"
+  },
+  "form.google": {
+    "en": "Continue with Google",
+    "ro": "Continuă cu Google"
+  },
+  "form.apple": {
+    "en": "Continue with Apple",
+    "ro": "Continuă cu Apple"
+  },
+  "signup.haveAccount": {
+    "en": "I already have an account",
+    "ro": "Am deja cont"
+  },
+  "signin.title": {
+    "en": "Did you stay under yesterday?",
+    "ro": "Ieri ai rămas sub limită?"
+  },
+  "signin.sub": {
+    "en": "Sign in and find out.",
+    "ro": "Intră în cont și vezi."
+  },
+  "signin.submit": {
+    "en": "Sign in",
+    "ro": "Intră în cont"
+  },
+  "signin.forgot": {
+    "en": "Forgot password",
+    "ro": "Am uitat parola"
+  },
+  "signin.create": {
+    "en": "Create an account",
+    "ro": "Creează un cont"
+  },
+  "signin.resetSent": {
+    "en": "If that email has an account, a reset link is on its way.",
+    "ro": "Dacă există un cont cu acest e-mail, linkul de resetare e pe drum."
+  },
+  "signin.resetNeedsEmail": {
+    "en": "Type your email first, then ask for a reset link.",
+    "ro": "Scrie mai întâi e-mailul, apoi cere linkul de resetare."
+  },
+  "signin.deleted": {
+    "en": "Your data is deleted.",
+    "ro": "Datele tale au fost șterse."
+  },
+  "code.title": {
+    "en": "Check your email.",
+    "ro": "Verifică-ți e-mailul."
+  },
+  "code.sentTo": {
+    "en": "We sent a 6-digit code to {email}.",
+    "ro": "Am trimis un cod din 6 cifre la {email}."
+  },
+  "code.sent": {
+    "en": "We sent you a 6-digit code.",
+    "ro": "Ți-am trimis un cod din 6 cifre."
+  },
+  "code.label": {
+    "en": "6-digit code",
+    "ro": "Cod din 6 cifre"
+  },
+  "code.confirm": {
+    "en": "Confirm",
+    "ro": "Confirmă"
+  },
+  "code.resend": {
+    "en": "Send it again",
+    "ro": "Trimite din nou"
+  },
+  "code.resent": {
+    "en": "Sent again. Look in spam too.",
+    "ro": "Trimis din nou. Uită-te și în spam."
+  },
+  "setup.title": {
+    "en": "One number a day. Set yours.",
+    "ro": "Un număr pe zi. Alege-l pe al tău."
+  },
+  "setup.limit": {
+    "en": "Daily limit",
+    "ro": "Limita zilnică"
+  },
+  "setup.limitLabel": {
+    "en": "Daily limit in lei",
+    "ro": "Limita zilnică în lei"
+  },
+  "setup.less": {
+    "en": "10 lei less",
+    "ro": "Cu 10 lei mai puțin"
+  },
+  "setup.more": {
+    "en": "10 lei more",
+    "ro": "Cu 10 lei mai mult"
+  },
+  "setup.perDay": {
+    "en": "lei a day",
+    "ro": "lei pe zi"
+  },
+  "setup.whyPlan": {
+    "en": "Suggested: {net} take-home, minus {home} rent and bills, minus {savings} savings, over 30 days.",
+    "ro": "Propunere: {net} net, minus {home} chirie și facturi, minus {savings} economii, la 30 de zile."
+  },
+  "setup.whyNoSplit": {
+    "en": "Suggested: {net} take-home over 30 days. Rent and savings come out first if you split them.",
+    "ro": "Propunere: netul de {netLei} împărțit la 30 de zile. Dacă împarți salariul, scădem întâi chiria și economiile."
+  },
+  "setup.whyNoSalary": {
+    "en": "Pick what you want to spend on a normal day.",
+    "ro": "Alege cât vrei să cheltui într-o zi obișnuită."
+  },
+  "setup.weekly": {
+    "en": "You can change it once a week, from Monday.",
+    "ro": "O poți schimba o dată pe săptămână, de luni."
+  },
+  "setup.bank": {
+    "en": "What does your bank show today?",
+    "ro": "Cât arată banca azi?"
+  },
+  "setup.bankNote": {
+    "en": "Argali does not log in to your bank. You tell it, and it keeps count from there.",
+    "ro": "Argali nu intră în contul tău bancar. Îi spui tu și ține socoteala de acolo."
+  },
+  "setup.firstChallenge": {
+    "en": "First challenge",
+    "ro": "Prima provocare"
+  },
+  "setup.start": {
+    "en": "Start it today",
+    "ro": "Începe azi"
+  },
+  "setup.notNow": {
+    "en": "Not now",
+    "ro": "Nu acum"
+  },
+  "setup.open": {
+    "en": "Open Argali",
+    "ro": "Deschide Argali"
+  },
+  "error.email": {
+    "en": "Type an email like name@example.com.",
+    "ro": "Scrie un e-mail de forma nume@exemplu.ro."
+  },
+  "error.passwordShort": {
+    "en": "Use at least 10 characters.",
+    "ro": "Folosește cel puțin 10 caractere."
+  },
+  "error.signinEmpty": {
+    "en": "Type your email and password.",
+    "ro": "Scrie e-mailul și parola."
+  },
+  "error.code": {
+    "en": "Type all 6 digits.",
+    "ro": "Scrie toate cele 6 cifre."
+  },
+  "error.limit": {
+    "en": "Set a daily limit of 10 lei or more.",
+    "ro": "Pune o limită zilnică de cel puțin 10 lei."
+  },
+  "error.bank": {
+    "en": "Type what your bank shows today. Zero is fine.",
+    "ro": "Scrie cât arată banca azi. Zero e în regulă."
+  },
+  "error.credentials": {
+    "en": "That email and password do not match.",
+    "ro": "E-mailul și parola nu se potrivesc."
+  },
+  "error.tooMany": {
+    "en": "Too many tries. Wait 15 minutes.",
+    "ro": "Prea multe încercări. Așteaptă 15 minute."
+  },
+  "error.network": {
+    "en": "That did not go through. Try again.",
+    "ro": "Nu a mers. Încearcă din nou."
+  },
+  "challenge.dayKept": {
+    "en": "{day}, kept",
+    "ro": "{day}, ținută"
+  },
+  "challenge.dayBroken": {
+    "en": "{day}, broken",
+    "ro": "{day}, încălcată"
+  },
+  "challenge.dayNotYet": {
+    "en": "{day}, not yet",
+    "ro": "{day}, încă nu"
+  }
+}

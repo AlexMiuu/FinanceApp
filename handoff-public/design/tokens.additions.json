@@ -1,0 +1,154 @@
+{
+ "note": "Add to the tokens you already have. Nothing existing changes.",
+ "colors": [
+  {
+   "name": "job-home",
+   "value": {
+    "dark": "#8fadff",
+    "light": "#6b8cf0"
+   },
+   "usage": "Public pages only: the Rent and bills squares and bar segment. Always beside its name."
+  },
+  {
+   "name": "on-block-ink",
+   "value": {
+    "dark": "#14206b",
+    "light": "#14206b"
+   },
+   "usage": "Public pages only: text on the white button that sits on a blue block."
+  }
+ ],
+ "fontFamily": {
+  "slab": "\"Zilla Slab\", \"Rockwell\", \"Roboto Slab\", Georgia, serif"
+ },
+ "typeGroups": [
+  {
+   "name": "Public headlines",
+   "family": "slab",
+   "styles": [
+    {
+     "name": "landing-title",
+     "fontSize": "46px",
+     "lineHeight": 1.04,
+     "fontWeight": 700,
+     "sample": "",
+     "usage": "Landing headline, under 760px.",
+     "letterSpacing": "-0.01em"
+    },
+    {
+     "name": "landing-title-wide",
+     "fontSize": "68px",
+     "lineHeight": 1.04,
+     "fontWeight": 700,
+     "sample": "",
+     "usage": "Landing headline from 760px.",
+     "letterSpacing": "-0.01em"
+    },
+    {
+     "name": "auth-title",
+     "fontSize": "40px",
+     "lineHeight": 1.08,
+     "fontWeight": 700,
+     "sample": "",
+     "usage": "Sign in and code headlines.",
+     "letterSpacing": "-0.01em"
+    },
+    {
+     "name": "section-title",
+     "fontSize": "30px",
+     "lineHeight": 1.12,
+     "fontWeight": 700,
+     "sample": "",
+     "usage": "Landing section titles; sign up and first-day headlines.",
+     "letterSpacing": "-0.01em"
+    },
+    {
+     "name": "section-title-wide",
+     "fontSize": "40px",
+     "lineHeight": 1.12,
+     "fontWeight": 700,
+     "sample": "",
+     "usage": "Landing section titles from 760px.",
+     "letterSpacing": "-0.01em"
+    },
+    {
+     "name": "card-title",
+     "fontSize": "21px",
+     "lineHeight": 1.2,
+     "fontWeight": 600,
+     "sample": "",
+     "usage": "Titles inside public-page cards."
+    },
+    {
+     "name": "tile-title",
+     "fontSize": "19px",
+     "lineHeight": 1.15,
+     "fontWeight": 700,
+     "sample": "",
+     "usage": "The four small tiles."
+    }
+   ]
+  },
+  {
+   "name": "Public numbers",
+   "family": "display",
+   "styles": [
+    {
+     "name": "calc-input",
+     "fontSize": "64px",
+     "lineHeight": 1,
+     "fontWeight": 800,
+     "sample": "",
+     "usage": "Salary field and daily-limit field."
+    },
+    {
+     "name": "calc-result",
+     "fontSize": "56px",
+     "lineHeight": 1,
+     "fontWeight": 800,
+     "sample": "",
+     "usage": "Calculator result and goal price."
+    },
+    {
+     "name": "split-status",
+     "fontSize": "72px",
+     "lineHeight": 0.95,
+     "fontWeight": 800,
+     "sample": "",
+     "usage": "What is left without a job."
+    },
+    {
+     "name": "code-input",
+     "fontSize": "40px",
+     "lineHeight": 1,
+     "fontWeight": 800,
+     "sample": "",
+     "usage": "6-digit code, 0.35em tracking.",
+     "letterSpacing": "0.35em"
+    }
+   ]
+  },
+  {
+   "name": "Public text",
+   "family": "sans",
+   "styles": [
+    {
+     "name": "lead",
+     "fontSize": "17px",
+     "lineHeight": 1.4,
+     "fontWeight": 400,
+     "sample": "",
+     "usage": "Sentence under a headline."
+    },
+    {
+     "name": "lead-wide",
+     "fontSize": "19px",
+     "lineHeight": 1.4,
+     "fontWeight": 400,
+     "sample": "",
+     "usage": "Sentence under a headline from 760px."
+    }
+   ]
+  }
+ ]
+}
